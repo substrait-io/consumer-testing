@@ -27,6 +27,19 @@ def mark_consumer_tests_as_xfail(request):
     if (
         isinstance(consumer, DuckDBConsumer)
         and isinstance(producer, IsthmusProducer)
+        and path
+        in (
+            Path("relation/set/intersect.json"),
+            Path("relation/set/union_distinct.json"),
+        )
+        and duckdb.__version__ == "1.2.1"
+    ):
+        pytest.skip(
+            reason="Isthmus set operations crash the DuckDB 1.2.1 Substrait extension"
+        )
+    if (
+        isinstance(consumer, DuckDBConsumer)
+        and isinstance(producer, IsthmusProducer)
         and path == Path("relation/write/delete.json")
         and duckdb.__version__ == "1.2.0"
     ):
