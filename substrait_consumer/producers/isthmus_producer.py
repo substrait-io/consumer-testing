@@ -27,7 +27,7 @@ class IsthmusProducer(SQLProducer):
         else:
             self._db_connection = duckdb.connect()
 
-        self._db_connection.execute("INSTALL substrait")
+        self._db_connection.execute("INSTALL substrait FROM community")
         self._db_connection.execute("LOAD substrait")
         self.compiler = SubstraitCompiler()
         self.table_names = None

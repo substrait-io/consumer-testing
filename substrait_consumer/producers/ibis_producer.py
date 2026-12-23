@@ -23,7 +23,7 @@ class IbisProducer(Producer):
         else:
             self._db_connection = duckdb.connect()
 
-        self._db_connection.execute("INSTALL substrait")
+        self._db_connection.execute("INSTALL substrait FROM community")
         self._db_connection.execute("LOAD substrait")
 
     def _setup(

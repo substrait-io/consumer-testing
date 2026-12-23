@@ -21,7 +21,7 @@ class DuckDBProducer(SQLProducer):
             self._db_connection = db_connection
         else:
             self._db_connection = duckdb.connect()
-            self._db_connection.execute("INSTALL substrait")
+            self._db_connection.execute("INSTALL substrait FROM community")
             self._db_connection.execute("LOAD substrait")
 
     def _setup(
@@ -41,7 +41,9 @@ class DuckDBProducer(SQLProducer):
             Substrait query plan in json format.
         """
         if validate:
-            proto_bytes = self._db_connection.get_substrait(sql_query).fetchone()[0]
+            proto_bytes = self._db_connection.execute(
+                "CALL get_substrait(?)", [sql_query]
+            ).fetchone()[0]
             config = sv.Config()
             # Warning: cannot automatically determine whether plan version
             # is compatible with the Substrait version
@@ -50,7 +52,9 @@ class DuckDBProducer(SQLProducer):
             # limit for URI resolution has been reached
             config.override_diagnostic_level(2001, "info", "info")
             sv.check_plan_valid(proto_bytes, config)
-        duckdb_substrait_plan = self._db_connection.get_substrait_json(sql_query)
+        duckdb_substrait_plan = self._db_connection.execute(
+            "CALL get_substrait_json(?)", [sql_query]
+        )
         proto_bytes = duckdb_substrait_plan.fetchone()[0]
         python_json = json.loads(proto_bytes)
         return json.dumps(python_json, indent=2)
