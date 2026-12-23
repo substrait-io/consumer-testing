@@ -28,3 +28,6 @@ jpype.addClassPath(ISTHMUS_JARS)
 ArrayListClass = jpype.JClass("java.util.ArrayList")
 ListClass = jpype.JClass("java.util.List")
 SqlToSubstraitClass = jpype.JClass("io.substrait.isthmus.SqlToSubstrait")
+CreateStatementParserClass = jpype.JClass(
+    "io.substrait.isthmus.sql.SubstraitCreateStatementParser"
+)

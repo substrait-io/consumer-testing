@@ -84,7 +84,11 @@ class IsthmusProducer(SQLProducer):
 
         sql_to_substrait = java.SqlToSubstraitClass()
         java_sql_string = jpype.java.lang.String(sql_string)
-        plan = sql_to_substrait.execute(java_sql_string, schema_list)
+        schema_array = jpype.JArray(jpype.JString)(list(schema_list))
+        catalog = java.CreateStatementParserClass.processCreateStatementsToCatalog(
+            schema_array
+        )
+        plan = sql_to_substrait.execute(java_sql_string, catalog)
         json_plan = json_formatter.printer().print_(plan)
         if validate:
             config = sv.Config()
