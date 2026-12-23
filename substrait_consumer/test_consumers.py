@@ -32,10 +32,10 @@ def mark_consumer_tests_as_xfail(request):
             Path("relation/set/intersect.json"),
             Path("relation/set/union_distinct.json"),
         )
-        and duckdb.__version__ == "1.2.1"
+        and duckdb.__version__ in ("1.2.1", "1.2.2")
     ):
         pytest.skip(
-            reason="Isthmus set operations crash the DuckDB 1.2.1 Substrait extension"
+            reason="Isthmus set operations crash the DuckDB 1.2.1/1.2.2 Substrait extension"
         )
     if (
         isinstance(consumer, DuckDBConsumer)

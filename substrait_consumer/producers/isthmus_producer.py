@@ -119,6 +119,8 @@ class IsthmusProducer(SQLProducer):
             text_schema_file = open(TPCH_SCHEMA_FILE)
             schema_string = text_schema_file.read().replace("\n", " ").split(";")[:-1]
             for create_table in schema_string:
+                if not create_table.strip():
+                    continue
                 if "small" not in local_files[0]:
                     create_table = create_table.replace("_small", "")
                 java_obj = jpype.JObject @ jpype.JString(create_table)
