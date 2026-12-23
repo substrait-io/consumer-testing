@@ -39,10 +39,25 @@
           "project": {
             "input": {
               "project": {
+                "common": {
+                  "emit": {
+                    "outputMapping": [
+                      2
+                    ]
+                  }
+                },
                 "input": {
                   "sort": {
                     "input": {
                       "project": {
+                        "common": {
+                          "emit": {
+                            "outputMapping": [
+                              2,
+                              3
+                            ]
+                          }
+                        },
                         "input": {
                           "join": {
                             "left": {
@@ -272,14 +287,6 @@
               }
             },
             "expressions": [
-              {
-                "selection": {
-                  "directReference": {
-                    "structField": {}
-                  },
-                  "rootReference": {}
-                }
-              },
               {
                 "scalarFunction": {
                   "functionReference": 3,

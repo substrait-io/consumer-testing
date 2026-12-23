@@ -91,10 +91,26 @@
       "root": {
         "input": {
           "project": {
+            "common": {
+              "emit": {
+                "outputMapping": [
+                  2
+                ]
+              }
+            },
             "input": {
               "aggregate": {
                 "input": {
                   "project": {
+                    "common": {
+                      "emit": {
+                        "outputMapping": [
+                          5,
+                          6,
+                          7
+                        ]
+                      }
+                    },
                     "input": {
                       "join": {
                         "left": {

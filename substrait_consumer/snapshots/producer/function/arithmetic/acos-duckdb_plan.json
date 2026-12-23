@@ -2,14 +2,10 @@
   "extensionUris": [
     {
       "extensionUriAnchor": 1,
-      "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/"
-    },
-    {
-      "extensionUriAnchor": 2,
       "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/functions_arithmetic.yaml"
     },
     {
-      "extensionUriAnchor": 3,
+      "extensionUriAnchor": 2,
       "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/functions_rounding.yaml"
     }
   ],
@@ -18,20 +14,13 @@
       "extensionFunction": {
         "extensionUriReference": 1,
         "functionAnchor": 1,
-        "name": "equal:i64_i64"
+        "name": "acos:fp64"
       }
     },
     {
       "extensionFunction": {
         "extensionUriReference": 2,
         "functionAnchor": 2,
-        "name": "acos:fp64"
-      }
-    },
-    {
-      "extensionFunction": {
-        "extensionUriReference": 3,
-        "functionAnchor": 3,
         "name": "round:fp64_i32"
       }
     }
@@ -41,377 +30,155 @@
       "root": {
         "input": {
           "project": {
+            "common": {
+              "emit": {
+                "outputMapping": [
+                  1
+                ]
+              }
+            },
             "input": {
-              "project": {
+              "fetch": {
                 "input": {
-                  "sort": {
-                    "input": {
-                      "project": {
-                        "input": {
-                          "join": {
-                            "left": {
-                              "read": {
-                                "baseSchema": {
-                                  "names": [
-                                    "l_orderkey",
-                                    "l_partkey",
-                                    "l_suppkey",
-                                    "l_linenumber",
-                                    "l_quantity",
-                                    "l_extendedprice",
-                                    "l_discount",
-                                    "l_tax",
-                                    "l_returnflag",
-                                    "l_linestatus",
-                                    "l_shipdate",
-                                    "l_commitdate",
-                                    "l_receiptdate",
-                                    "l_shipinstruct",
-                                    "l_shipmode",
-                                    "l_comment"
-                                  ],
-                                  "struct": {
-                                    "types": [
-                                      {
-                                        "i64": {
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "i64": {
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "i64": {
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "i64": {
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "decimal": {
-                                          "scale": 2,
-                                          "precision": 15,
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "decimal": {
-                                          "scale": 2,
-                                          "precision": 15,
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "decimal": {
-                                          "scale": 2,
-                                          "precision": 15,
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "decimal": {
-                                          "scale": 2,
-                                          "precision": 15,
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "string": {
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "string": {
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "date": {
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "date": {
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "date": {
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "string": {
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "string": {
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      },
-                                      {
-                                        "string": {
-                                          "nullability": "NULLABILITY_NULLABLE"
-                                        }
-                                      }
-                                    ],
-                                    "nullability": "NULLABILITY_REQUIRED"
-                                  }
-                                },
-                                "projection": {
-                                  "select": {
-                                    "structItems": [
-                                      {
-                                        "field": 7
-                                      },
-                                      {}
-                                    ]
-                                  },
-                                  "maintainSingularStruct": true
-                                },
-                                "namedTable": {
-                                  "names": [
-                                    "lineitem"
-                                  ]
-                                }
-                              }
-                            },
-                            "right": {
-                              "fetch": {
-                                "input": {
-                                  "read": {
-                                    "baseSchema": {
-                                      "names": [
-                                        "l_orderkey",
-                                        "l_partkey",
-                                        "l_suppkey",
-                                        "l_linenumber",
-                                        "l_quantity",
-                                        "l_extendedprice",
-                                        "l_discount",
-                                        "l_tax",
-                                        "l_returnflag",
-                                        "l_linestatus",
-                                        "l_shipdate",
-                                        "l_commitdate",
-                                        "l_receiptdate",
-                                        "l_shipinstruct",
-                                        "l_shipmode",
-                                        "l_comment"
-                                      ],
-                                      "struct": {
-                                        "types": [
-                                          {
-                                            "i64": {
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "i64": {
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "i64": {
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "i64": {
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "decimal": {
-                                              "scale": 2,
-                                              "precision": 15,
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "decimal": {
-                                              "scale": 2,
-                                              "precision": 15,
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "decimal": {
-                                              "scale": 2,
-                                              "precision": 15,
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "decimal": {
-                                              "scale": 2,
-                                              "precision": 15,
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "string": {
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "string": {
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "date": {
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "date": {
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "date": {
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "string": {
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "string": {
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          },
-                                          {
-                                            "string": {
-                                              "nullability": "NULLABILITY_NULLABLE"
-                                            }
-                                          }
-                                        ],
-                                        "nullability": "NULLABILITY_REQUIRED"
-                                      }
-                                    },
-                                    "projection": {
-                                      "select": {
-                                        "structItems": [
-                                          {}
-                                        ]
-                                      },
-                                      "maintainSingularStruct": true
-                                    },
-                                    "namedTable": {
-                                      "names": [
-                                        "lineitem"
-                                      ]
-                                    }
-                                  }
-                                },
-                                "offset": "0",
-                                "count": "10"
-                              }
-                            },
-                            "expression": {
-                              "scalarFunction": {
-                                "functionReference": 1,
-                                "outputType": {
-                                  "bool": {
-                                    "nullability": "NULLABILITY_NULLABLE"
-                                  }
-                                },
-                                "arguments": [
-                                  {
-                                    "value": {
-                                      "selection": {
-                                        "directReference": {
-                                          "structField": {
-                                            "field": 1
-                                          }
-                                        },
-                                        "rootReference": {}
-                                      }
-                                    }
-                                  },
-                                  {
-                                    "value": {
-                                      "selection": {
-                                        "directReference": {
-                                          "structField": {
-                                            "field": 2
-                                          }
-                                        },
-                                        "rootReference": {}
-                                      }
-                                    }
-                                  }
-                                ]
-                              }
-                            },
-                            "type": "JOIN_TYPE_LEFT_SEMI"
-                          }
-                        },
-                        "expressions": [
+                  "read": {
+                    "baseSchema": {
+                      "names": [
+                        "l_orderkey",
+                        "l_partkey",
+                        "l_suppkey",
+                        "l_linenumber",
+                        "l_quantity",
+                        "l_extendedprice",
+                        "l_discount",
+                        "l_tax",
+                        "l_returnflag",
+                        "l_linestatus",
+                        "l_shipdate",
+                        "l_commitdate",
+                        "l_receiptdate",
+                        "l_shipinstruct",
+                        "l_shipmode",
+                        "l_comment"
+                      ],
+                      "struct": {
+                        "types": [
                           {
-                            "selection": {
-                              "directReference": {
-                                "structField": {}
-                              },
-                              "rootReference": {}
+                            "i64": {
+                              "nullability": "NULLABILITY_NULLABLE"
                             }
                           },
                           {
-                            "selection": {
-                              "directReference": {
-                                "structField": {
-                                  "field": 1
-                                }
-                              },
-                              "rootReference": {}
+                            "i64": {
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "i64": {
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "i64": {
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "decimal": {
+                              "scale": 2,
+                              "precision": 15,
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "decimal": {
+                              "scale": 2,
+                              "precision": 15,
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "decimal": {
+                              "scale": 2,
+                              "precision": 15,
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "decimal": {
+                              "scale": 2,
+                              "precision": 15,
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "string": {
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "string": {
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "date": {
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "date": {
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "date": {
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "string": {
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "string": {
+                              "nullability": "NULLABILITY_NULLABLE"
+                            }
+                          },
+                          {
+                            "string": {
+                              "nullability": "NULLABILITY_NULLABLE"
                             }
                           }
-                        ]
+                        ],
+                        "nullability": "NULLABILITY_REQUIRED"
                       }
                     },
-                    "sorts": [
-                      {
-                        "expr": {
-                          "selection": {
-                            "directReference": {
-                              "structField": {
-                                "field": 1
-                              }
-                            },
-                            "rootReference": {}
+                    "projection": {
+                      "select": {
+                        "structItems": [
+                          {
+                            "field": 7
                           }
-                        },
-                        "direction": "SORT_DIRECTION_ASC_NULLS_LAST"
-                      }
-                    ]
-                  }
-                },
-                "expressions": [
-                  {
-                    "selection": {
-                      "directReference": {
-                        "structField": {}
+                        ]
                       },
-                      "rootReference": {}
+                      "maintainSingularStruct": true
+                    },
+                    "namedTable": {
+                      "names": [
+                        "lineitem"
+                      ]
                     }
                   }
-                ]
+                },
+                "offset": "0",
+                "count": "10"
               }
             },
             "expressions": [
               {
                 "scalarFunction": {
-                  "functionReference": 3,
+                  "functionReference": 2,
                   "outputType": {
                     "fp64": {
                       "nullability": "NULLABILITY_NULLABLE"
@@ -421,7 +188,7 @@
                     {
                       "value": {
                         "scalarFunction": {
-                          "functionReference": 2,
+                          "functionReference": 1,
                           "outputType": {
                             "fp64": {
                               "nullability": "NULLABILITY_NULLABLE"

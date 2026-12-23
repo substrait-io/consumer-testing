@@ -30,6 +30,13 @@
       "root": {
         "input": {
           "project": {
+            "common": {
+              "emit": {
+                "outputMapping": [
+                  1
+                ]
+              }
+            },
             "input": {
               "aggregate": {
                 "input": {

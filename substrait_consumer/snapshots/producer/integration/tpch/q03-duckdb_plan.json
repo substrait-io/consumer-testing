@@ -76,10 +76,31 @@
               "sort": {
                 "input": {
                   "project": {
+                    "common": {
+                      "emit": {
+                        "outputMapping": [
+                          0,
+                          3,
+                          1,
+                          2
+                        ]
+                      }
+                    },
                     "input": {
                       "aggregate": {
                         "input": {
                           "project": {
+                            "common": {
+                              "emit": {
+                                "outputMapping": [
+                                  7,
+                                  8,
+                                  9,
+                                  10,
+                                  11
+                                ]
+                              }
+                            },
                             "input": {
                               "join": {
                                 "left": {
@@ -251,6 +272,16 @@
                                 },
                                 "right": {
                                   "project": {
+                                    "common": {
+                                      "emit": {
+                                        "outputMapping": [
+                                          5,
+                                          6,
+                                          7,
+                                          8
+                                        ]
+                                      }
+                                    },
                                     "input": {
                                       "join": {
                                         "left": {
@@ -811,36 +842,6 @@
                         "selection": {
                           "directReference": {
                             "structField": {}
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 3
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 1
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 2
-                            }
                           },
                           "rootReference": {}
                         }

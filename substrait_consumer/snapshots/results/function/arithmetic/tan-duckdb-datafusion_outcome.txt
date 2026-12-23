@@ -1,1 +1,1 @@
-{'schema': True, 'data': False}
+{'schema': True, 'data': True}

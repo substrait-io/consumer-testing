@@ -114,16 +114,53 @@
           "sort": {
             "input": {
               "project": {
+                "common": {
+                  "emit": {
+                    "outputMapping": [
+                      0,
+                      3
+                    ]
+                  }
+                },
                 "input": {
                   "aggregate": {
                     "input": {
                       "project": {
+                        "common": {
+                          "emit": {
+                            "outputMapping": [
+                              4,
+                              5,
+                              3
+                            ]
+                          }
+                        },
                         "input": {
                           "project": {
+                            "common": {
+                              "emit": {
+                                "outputMapping": [
+                                  6,
+                                  7,
+                                  8,
+                                  9
+                                ]
+                              }
+                            },
                             "input": {
                               "join": {
                                 "left": {
                                   "project": {
+                                    "common": {
+                                      "emit": {
+                                        "outputMapping": [
+                                          8,
+                                          9,
+                                          10,
+                                          11
+                                        ]
+                                      }
+                                    },
                                     "input": {
                                       "join": {
                                         "left": {
@@ -201,10 +238,33 @@
                                         },
                                         "right": {
                                           "project": {
+                                            "common": {
+                                              "emit": {
+                                                "outputMapping": [
+                                                  7,
+                                                  8,
+                                                  9,
+                                                  10,
+                                                  11,
+                                                  12
+                                                ]
+                                              }
+                                            },
                                             "input": {
                                               "join": {
                                                 "left": {
                                                   "project": {
+                                                    "common": {
+                                                      "emit": {
+                                                        "outputMapping": [
+                                                          7,
+                                                          8,
+                                                          9,
+                                                          10,
+                                                          11
+                                                        ]
+                                                      }
+                                                    },
                                                     "input": {
                                                       "join": {
                                                         "left": {
@@ -317,6 +377,17 @@
                                                         },
                                                         "right": {
                                                           "project": {
+                                                            "common": {
+                                                              "emit": {
+                                                                "outputMapping": [
+                                                                  8,
+                                                                  9,
+                                                                  10,
+                                                                  11,
+                                                                  12
+                                                                ]
+                                                              }
+                                                            },
                                                             "input": {
                                                               "join": {
                                                                 "left": {
@@ -487,6 +558,17 @@
                                                                 },
                                                                 "right": {
                                                                   "project": {
+                                                                    "common": {
+                                                                      "emit": {
+                                                                        "outputMapping": [
+                                                                          6,
+                                                                          7,
+                                                                          8,
+                                                                          9,
+                                                                          10
+                                                                        ]
+                                                                      }
+                                                                    },
                                                                     "input": {
                                                                       "join": {
                                                                         "left": {
@@ -1019,6 +1101,14 @@
                                                 },
                                                 "right": {
                                                   "project": {
+                                                    "common": {
+                                                      "emit": {
+                                                        "outputMapping": [
+                                                          3,
+                                                          4
+                                                        ]
+                                                      }
+                                                    },
                                                     "input": {
                                                       "join": {
                                                         "left": {
@@ -1616,16 +1706,6 @@
                                 }
                               ]
                             }
-                          },
-                          {
-                            "selection": {
-                              "directReference": {
-                                "structField": {
-                                  "field": 3
-                                }
-                              },
-                              "rootReference": {}
-                            }
                           }
                         ]
                       }
@@ -1771,14 +1851,6 @@
                   }
                 },
                 "expressions": [
-                  {
-                    "selection": {
-                      "directReference": {
-                        "structField": {}
-                      },
-                      "rootReference": {}
-                    }
-                  },
                   {
                     "scalarFunction": {
                       "functionReference": 12,

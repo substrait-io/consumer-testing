@@ -1,1 +1,1 @@
-<class 'Exception'>
+{'schema': True, 'data': False}

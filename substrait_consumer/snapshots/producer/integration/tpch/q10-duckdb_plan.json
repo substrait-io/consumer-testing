@@ -94,10 +94,39 @@
               "sort": {
                 "input": {
                   "project": {
+                    "common": {
+                      "emit": {
+                        "outputMapping": [
+                          0,
+                          1,
+                          7,
+                          2,
+                          4,
+                          5,
+                          3,
+                          6
+                        ]
+                      }
+                    },
                     "input": {
                       "aggregate": {
                         "input": {
                           "project": {
+                            "common": {
+                              "emit": {
+                                "outputMapping": [
+                                  11,
+                                  12,
+                                  13,
+                                  14,
+                                  15,
+                                  16,
+                                  17,
+                                  18,
+                                  19
+                                ]
+                              }
+                            },
                             "input": {
                               "join": {
                                 "left": {
@@ -269,12 +298,39 @@
                                 },
                                 "right": {
                                   "project": {
+                                    "common": {
+                                      "emit": {
+                                        "outputMapping": [
+                                          9,
+                                          10,
+                                          11,
+                                          12,
+                                          13,
+                                          14,
+                                          15,
+                                          16
+                                        ]
+                                      }
+                                    },
                                     "input": {
                                       "join": {
                                         "left": {
                                           "filter": {
                                             "input": {
                                               "project": {
+                                                "common": {
+                                                  "emit": {
+                                                    "outputMapping": [
+                                                      9,
+                                                      10,
+                                                      11,
+                                                      12,
+                                                      13,
+                                                      14,
+                                                      15
+                                                    ]
+                                                  }
+                                                },
                                                 "input": {
                                                   "join": {
                                                     "left": {
@@ -1143,76 +1199,6 @@
                         "selection": {
                           "directReference": {
                             "structField": {}
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 1
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 7
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 2
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 4
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 5
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 3
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 6
-                            }
                           },
                           "rootReference": {}
                         }

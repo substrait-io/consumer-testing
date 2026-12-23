@@ -39,64 +39,30 @@
             },
             "op": "WRITE_OP_INSERT",
             "input": {
-              "project": {
-                "input": {
-                  "read": {
-                    "virtualTable": {
-                      "expressions": [
+              "read": {
+                "virtualTable": {
+                  "expressions": [
+                    {
+                      "fields": [
                         {
-                          "fields": [
-                            {
-                              "literal": {
-                                "i32": 99999
-                              }
-                            },
-                            {
-                              "literal": {
-                                "string": "region_name"
-                              }
-                            },
-                            {
-                              "literal": {
-                                "string": "region comment"
-                              }
-                            }
-                          ]
+                          "literal": {
+                            "i32": 99999
+                          }
+                        },
+                        {
+                          "literal": {
+                            "string": "region_name"
+                          }
+                        },
+                        {
+                          "literal": {
+                            "string": "region comment"
+                          }
                         }
                       ]
                     }
-                  }
-                },
-                "expressions": [
-                  {
-                    "selection": {
-                      "directReference": {
-                        "structField": {}
-                      },
-                      "rootReference": {}
-                    }
-                  },
-                  {
-                    "selection": {
-                      "directReference": {
-                        "structField": {
-                          "field": 1
-                        }
-                      },
-                      "rootReference": {}
-                    }
-                  },
-                  {
-                    "selection": {
-                      "directReference": {
-                        "structField": {
-                          "field": 2
-                        }
-                      },
-                      "rootReference": {}
-                    }
-                  }
-                ]
+                  ]
+                }
               }
             },
             "output": "OUTPUT_MODE_NO_OUTPUT"

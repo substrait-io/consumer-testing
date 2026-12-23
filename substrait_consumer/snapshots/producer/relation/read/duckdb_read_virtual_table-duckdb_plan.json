@@ -3,48 +3,20 @@
     {
       "root": {
         "input": {
-          "project": {
-            "input": {
-              "project": {
-                "input": {
-                  "read": {
-                    "virtualTable": {
-                      "expressions": [
-                        {
-                          "fields": [
-                            {
-                              "literal": {
-                                "i32": 10
-                              }
-                            }
-                          ]
-                        }
-                      ]
+          "read": {
+            "virtualTable": {
+              "expressions": [
+                {
+                  "fields": [
+                    {
+                      "literal": {
+                        "i32": 10
+                      }
                     }
-                  }
-                },
-                "expressions": [
-                  {
-                    "selection": {
-                      "directReference": {
-                        "structField": {}
-                      },
-                      "rootReference": {}
-                    }
-                  }
-                ]
-              }
-            },
-            "expressions": [
-              {
-                "selection": {
-                  "directReference": {
-                    "structField": {}
-                  },
-                  "rootReference": {}
+                  ]
                 }
-              }
-            ]
+              ]
+            }
           }
         },
         "names": [

@@ -21,6 +21,7 @@
           "write": {
             "namedTable": {
               "names": [
+                "memory",
                 "main",
                 "customer",
                 "main",
@@ -176,6 +177,14 @@
                       }
                     ]
                   }
+                },
+                "projection": {
+                  "select": {
+                    "structItems": [
+                      {}
+                    ]
+                  },
+                  "maintainSingularStruct": true
                 },
                 "namedTable": {
                   "names": [

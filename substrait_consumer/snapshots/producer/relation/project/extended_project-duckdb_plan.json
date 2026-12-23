@@ -19,6 +19,14 @@
       "root": {
         "input": {
           "project": {
+            "common": {
+              "emit": {
+                "outputMapping": [
+                  0,
+                  2
+                ]
+              }
+            },
             "input": {
               "read": {
                 "baseSchema": {
@@ -155,14 +163,6 @@
               }
             },
             "expressions": [
-              {
-                "selection": {
-                  "directReference": {
-                    "structField": {}
-                  },
-                  "rootReference": {}
-                }
-              },
               {
                 "scalarFunction": {
                   "functionReference": 1,
