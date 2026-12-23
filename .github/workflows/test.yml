@@ -57,7 +57,9 @@ jobs:
       if: ${{ matrix.producer == 'isthmus' }}
       with:
         distribution: 'temurin'
-        java-version: '17'
+        java-version: |
+          11
+          17
 
     - name: Setup Gradle
       if: ${{ matrix.producer == 'isthmus' }}

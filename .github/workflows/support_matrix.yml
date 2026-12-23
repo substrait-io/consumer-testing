@@ -34,7 +34,9 @@ jobs:
       if: ${{ matrix.target == 'produce' }}
       with:
         distribution: 'temurin'
-        java-version: '17'
+        java-version: |
+          11
+          17
 
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v4
