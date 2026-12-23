@@ -59,25 +59,21 @@ conda activate substrait_consumer_testing
 JPype should work with all versions of Java but to see details on which versions are 
 officially supported see https://jpype.readthedocs.io/en/latest/install.html*
 
-Building Isthmus also requires a JDK 11 compiler alongside JDK 17, which runs
-Gradle and the tests. If Gradle cannot discover the installations, list their
-paths in `org.gradle.java.installations.paths` in `~/.gradle/gradle.properties`.
+Isthmus runs from a prebuilt JAR downloaded from Maven Central. Java 17 is used
+at runtime; downloading the JAR only requires the Python standard library.
 
 Install requirements from the top level directory:
 ```commandline
 pip install -r requirements.txt
 ```
 
-Install the project in the developer mode (recommended)
+Download the pinned Isthmus JAR, including its Java dependencies:
 
 ```commandline
-git submodule init
-git submodule update --init
-cd consumer-testing
-./build-and-copy-isthmus-shadow-jar.sh
+python scripts/download_isthmus.py
 ```
 
-*This shell script may not work on Windows environments.*
+Install the project in the developer mode (recommended):
 
 ```bash
 python3 setup.py develop
@@ -291,10 +287,9 @@ to the CONSUMERS list in `substrait_consumer/conftest.py`.
 
 # How to Update Producers/Consumers/Dependencies
 The versions of all dependencies in `requirements.txt` are frozen in order to
-make the tests reproducible. Similarly, the version of the Isthmus producer is
-frozen via its version of the git submodule at `substrait-java/`. Development
-and CI should mainly happen with those versions in order to eliminate diverging
-behavior due to version differences.
+make the tests reproducible. The Isthmus version and SHA-256 checksum are pinned
+in `scripts/download_isthmus.py`. Development and CI should mainly happen with
+those versions in order to eliminate diverging behavior due to version differences.
 
 In order to update a specific producer or consumer or one or several of the
 dependencies, install the desired versions using:
@@ -305,7 +300,9 @@ pip install --upgrade package         # upgrade package to latest version
 pip install --upgrade -r requirements-unlocked.txt # upgrade all dependencies to latest version
 ```
 
-For dependencies in git submodules, update the corresponding submodules.
+To update Isthmus, change `ISTHMUS_VERSION` and `ISTHMUS_SHA256` in
+`scripts/download_isthmus.py` to the desired Maven Central artifact version and
+its published checksum, then rerun the download helper.
 
 After the dependency was updated, run the tests and make sure that all changes
 in test outcomes are expected and fix potential problems and/or update the

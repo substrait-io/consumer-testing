@@ -4,7 +4,12 @@ from sys import platform
 
 import jpype
 
-ISTHMUS_JARS = Path(__file__).parent.parent.parent / "jars" / "*"
+ISTHMUS_JAR = Path(__file__).parent.parent.parent / "jars" / "isthmus.jar"
+
+if not ISTHMUS_JAR.is_file():
+    raise FileNotFoundError(
+        "Isthmus JAR not found. Run `python scripts/download_isthmus.py`."
+    )
 
 
 the_java_home = "CONDA_PREFIX"
@@ -23,7 +28,7 @@ if not os.path.isfile(jvm_path):
         if not jpype.isJVMStarted():
             jpype.startJVM(convertStrings=True, jvmpath=jvm_path)
 
-jpype.addClassPath(ISTHMUS_JARS)
+jpype.addClassPath(ISTHMUS_JAR)
 
 ArrayListClass = jpype.JClass("java.util.ArrayList")
 ListClass = jpype.JClass("java.util.List")

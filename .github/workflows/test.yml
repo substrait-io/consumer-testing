@@ -39,9 +39,6 @@ jobs:
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
-      with:
-        submodules: recursive
-        fetch-depth: 0
 
     - name: Install Python
       uses: actions/setup-python@v5
@@ -57,26 +54,11 @@ jobs:
       if: ${{ matrix.producer == 'isthmus' }}
       with:
         distribution: 'temurin'
-        java-version: |
-          11
-          17
+        java-version: '17'
 
-    - name: Setup Gradle
+    - name: Download Isthmus
       if: ${{ matrix.producer == 'isthmus' }}
-      uses: gradle/actions/setup-gradle@v4
-      with:
-        gradle-version: 8.8
-
-    - name: Build Isthmus
-      if: ${{ matrix.producer == 'isthmus' }}
-      working-directory: ./substrait-java/isthmus
-      run: ../gradlew shadowJar
-
-    - name: Copy Isthmus JARs
-      if: ${{ matrix.producer == 'isthmus' }}
-      run: |-
-        mkdir ./jars
-        cp substrait-java/isthmus/build/libs/*all.jar ./jars
+      run: python scripts/download_isthmus.py
 
     - name: Run tests for ${{ matrix.producer }} producer
       run: pytest -v -m produce_substrait_snapshot --producer=${{ matrix.producer }} substrait_consumer/
