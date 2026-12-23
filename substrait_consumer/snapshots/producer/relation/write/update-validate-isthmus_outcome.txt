@@ -1,1 +1,1 @@
-<java class 'java.lang.UnsupportedOperationException'>
+<class 'google.protobuf.json_format.ParseError'>
