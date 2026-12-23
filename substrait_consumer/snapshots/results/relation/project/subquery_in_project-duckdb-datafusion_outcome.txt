@@ -1,1 +1,1 @@
-{'schema': False, 'data': True}
+<class 'pyo3_runtime.PanicException'>

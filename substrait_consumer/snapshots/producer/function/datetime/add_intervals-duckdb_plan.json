@@ -4,6 +4,13 @@
       "root": {
         "input": {
           "project": {
+            "common": {
+              "emit": {
+                "outputMapping": [
+                  1
+                ]
+              }
+            },
             "input": {
               "read": {
                 "virtualTable": {

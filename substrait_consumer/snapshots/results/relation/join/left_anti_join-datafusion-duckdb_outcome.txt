@@ -1,1 +1,1 @@
-<class 'RuntimeError'>
+<class 'duckdb.duckdb.NotImplementedException'>

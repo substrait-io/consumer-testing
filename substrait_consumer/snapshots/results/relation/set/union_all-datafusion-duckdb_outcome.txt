@@ -1,1 +1,1 @@
-{'schema': True, 'data': False}
+<class 'duckdb.duckdb.BinderException'>

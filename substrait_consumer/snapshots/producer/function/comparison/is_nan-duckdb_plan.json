@@ -71,14 +71,6 @@
             },
             "expressions": [
               {
-                "selection": {
-                  "directReference": {
-                    "structField": {}
-                  },
-                  "rootReference": {}
-                }
-              },
-              {
                 "scalarFunction": {
                   "functionReference": 1,
                   "outputType": {

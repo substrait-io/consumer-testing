@@ -56,6 +56,7 @@ def test_sql_producer(
 @pytest.mark.parametrize(["path"], TEST_CASE_PATHS, ids=IDS)
 @pytest.mark.usefixtures("prepare_tpch_parquet_data")
 @pytest.mark.usefixtures("prepare_small_tpch_parquet_data")
+@pytest.mark.usefixtures("mark_producer_tests_as_xfail")
 def test_sql_producer_valid(
     path: Path,
     snapshot: Snapshot,

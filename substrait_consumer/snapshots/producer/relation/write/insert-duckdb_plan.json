@@ -1,0 +1,78 @@
+{
+  "relations": [
+    {
+      "root": {
+        "input": {
+          "write": {
+            "namedTable": {
+              "names": [
+                "main",
+                "region"
+              ]
+            },
+            "tableSchema": {
+              "names": [
+                "r_regionkey",
+                "r_name",
+                "r_comment"
+              ],
+              "struct": {
+                "types": [
+                  {
+                    "i32": {
+                      "nullability": "NULLABILITY_NULLABLE"
+                    }
+                  },
+                  {
+                    "string": {
+                      "nullability": "NULLABILITY_NULLABLE"
+                    }
+                  },
+                  {
+                    "string": {
+                      "nullability": "NULLABILITY_NULLABLE"
+                    }
+                  }
+                ],
+                "nullability": "NULLABILITY_REQUIRED"
+              }
+            },
+            "op": "WRITE_OP_INSERT",
+            "input": {
+              "read": {
+                "virtualTable": {
+                  "expressions": [
+                    {
+                      "fields": [
+                        {
+                          "literal": {
+                            "i32": 99999
+                          }
+                        },
+                        {
+                          "literal": {
+                            "string": "region_name"
+                          }
+                        },
+                        {
+                          "literal": {
+                            "string": "region comment"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            "output": "OUTPUT_MODE_NO_OUTPUT"
+          }
+        }
+      }
+    }
+  ],
+  "version": {
+    "minorNumber": 53,
+    "producer": "DuckDB"
+  }
+}

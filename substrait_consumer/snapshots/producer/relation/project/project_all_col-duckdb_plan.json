@@ -3,87 +3,53 @@
     {
       "root": {
         "input": {
-          "project": {
-            "input": {
-              "read": {
-                "baseSchema": {
-                  "names": [
-                    "r_regionkey",
-                    "r_name",
-                    "r_comment"
-                  ],
-                  "struct": {
-                    "types": [
-                      {
-                        "i32": {
-                          "nullability": "NULLABILITY_NULLABLE"
-                        }
-                      },
-                      {
-                        "string": {
-                          "nullability": "NULLABILITY_NULLABLE"
-                        }
-                      },
-                      {
-                        "string": {
-                          "nullability": "NULLABILITY_NULLABLE"
-                        }
-                      }
-                    ],
-                    "nullability": "NULLABILITY_REQUIRED"
-                  }
-                },
-                "projection": {
-                  "select": {
-                    "structItems": [
-                      {},
-                      {
-                        "field": 1
-                      },
-                      {
-                        "field": 2
-                      }
-                    ]
+          "read": {
+            "baseSchema": {
+              "names": [
+                "r_regionkey",
+                "r_name",
+                "r_comment"
+              ],
+              "struct": {
+                "types": [
+                  {
+                    "i32": {
+                      "nullability": "NULLABILITY_NULLABLE"
+                    }
                   },
-                  "maintainSingularStruct": true
-                },
-                "namedTable": {
-                  "names": [
-                    "region"
-                  ]
-                }
+                  {
+                    "string": {
+                      "nullability": "NULLABILITY_NULLABLE"
+                    }
+                  },
+                  {
+                    "string": {
+                      "nullability": "NULLABILITY_NULLABLE"
+                    }
+                  }
+                ],
+                "nullability": "NULLABILITY_REQUIRED"
               }
             },
-            "expressions": [
-              {
-                "selection": {
-                  "directReference": {
-                    "structField": {}
+            "projection": {
+              "select": {
+                "structItems": [
+                  {},
+                  {
+                    "field": 1
                   },
-                  "rootReference": {}
-                }
+                  {
+                    "field": 2
+                  }
+                ]
               },
-              {
-                "selection": {
-                  "directReference": {
-                    "structField": {
-                      "field": 1
-                    }
-                  },
-                  "rootReference": {}
-                }
-              },
-              {
-                "selection": {
-                  "directReference": {
-                    "structField": {
-                      "field": 2
-                    }
-                  },
-                  "rootReference": {}
-                }
-              }
-            ]
+              "maintainSingularStruct": true
+            },
+            "namedTable": {
+              "names": [
+                "region"
+              ]
+            }
           }
         },
         "names": [

@@ -1,1 +1,1 @@
-{'schema': False, 'data': False}
+<class 'duckdb.duckdb.InvalidInputException'>

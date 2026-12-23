@@ -30,6 +30,13 @@
       "root": {
         "input": {
           "project": {
+            "common": {
+              "emit": {
+                "outputMapping": [
+                  1
+                ]
+              }
+            },
             "input": {
               "fetch": {
                 "input": {
@@ -92,6 +99,7 @@
                     }
                   }
                 },
+                "offset": "0",
                 "count": "10"
               }
             },

@@ -153,18 +153,11 @@
                     }
                   }
                 },
+                "offset": "0",
                 "count": "10"
               }
             },
             "expressions": [
-              {
-                "selection": {
-                  "directReference": {
-                    "structField": {}
-                  },
-                  "rootReference": {}
-                }
-              },
               {
                 "scalarFunction": {
                   "functionReference": 1,
@@ -189,7 +182,8 @@
                       "value": {
                         "literal": {
                           "intervalDayToSecond": {
-                            "days": 5
+                            "days": 5,
+                            "microseconds": 0
                           }
                         }
                       }

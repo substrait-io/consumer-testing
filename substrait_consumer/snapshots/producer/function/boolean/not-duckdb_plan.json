@@ -3,69 +3,55 @@
     {
       "root": {
         "input": {
-          "project": {
-            "input": {
-              "read": {
-                "baseSchema": {
-                  "names": [
-                    "a",
-                    "b",
-                    "c",
-                    "d"
-                  ],
-                  "struct": {
-                    "types": [
-                      {
-                        "i64": {
-                          "nullability": "NULLABILITY_NULLABLE"
-                        }
-                      },
-                      {
-                        "i64": {
-                          "nullability": "NULLABILITY_NULLABLE"
-                        }
-                      },
-                      {
-                        "bool": {
-                          "nullability": "NULLABILITY_NULLABLE"
-                        }
-                      },
-                      {
-                        "bool": {
-                          "nullability": "NULLABILITY_NULLABLE"
-                        }
-                      }
-                    ],
-                    "nullability": "NULLABILITY_REQUIRED"
-                  }
-                },
-                "projection": {
-                  "select": {
-                    "structItems": [
-                      {
-                        "field": 2
-                      }
-                    ]
+          "read": {
+            "baseSchema": {
+              "names": [
+                "a",
+                "b",
+                "c",
+                "d"
+              ],
+              "struct": {
+                "types": [
+                  {
+                    "i64": {
+                      "nullability": "NULLABILITY_NULLABLE"
+                    }
                   },
-                  "maintainSingularStruct": true
-                },
-                "namedTable": {
-                  "names": [
-                    "t"
-                  ]
-                }
+                  {
+                    "i64": {
+                      "nullability": "NULLABILITY_NULLABLE"
+                    }
+                  },
+                  {
+                    "bool": {
+                      "nullability": "NULLABILITY_NULLABLE"
+                    }
+                  },
+                  {
+                    "bool": {
+                      "nullability": "NULLABILITY_NULLABLE"
+                    }
+                  }
+                ],
+                "nullability": "NULLABILITY_REQUIRED"
               }
             },
-            "expressions": [
-              {
-                "selection": {
-                  "directReference": {
-                    "structField": {}
-                  },
-                  "rootReference": {}
-                }
-              }
-            ]
+            "projection": {
+              "select": {
+                "structItems": [
+                  {
+                    "field": 2
+                  }
+                ]
+              },
+              "maintainSingularStruct": true
+            },
+            "namedTable": {
+              "names": [
+                "t"
+              ]
+            }
           }
         },
         "names": [

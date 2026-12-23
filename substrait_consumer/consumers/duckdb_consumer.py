@@ -22,7 +22,7 @@ class DuckDBConsumer(Consumer):
         else:
             self.db_connection = duckdb.connect()
 
-        self.db_connection.execute("INSTALL substrait")
+        self.db_connection.execute("INSTALL substrait FROM community")
         self.db_connection.execute("LOAD substrait")
 
     def _setup(
@@ -42,4 +42,6 @@ class DuckDBConsumer(Consumer):
         Returns:
             A pyarrow table resulting from running the substrait query plan.
         """
-        return self.db_connection.from_substrait_json(substrait_query).arrow()
+        return self.db_connection.execute(
+            "SELECT * FROM from_substrait_json(?)", [substrait_query]
+        ).arrow()

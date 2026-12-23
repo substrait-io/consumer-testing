@@ -17,7 +17,7 @@ from substrait_consumer.producers.isthmus_producer import IsthmusProducer
 @pytest.fixture
 def db_con():
     db_connection = duckdb.connect()
-    db_connection.execute("INSTALL substrait")
+    db_connection.execute("INSTALL substrait FROM community")
     db_connection.execute("LOAD substrait")
 
     load_custom_duckdb_table(db_connection)

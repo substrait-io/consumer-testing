@@ -167,28 +167,11 @@
                     }
                   }
                 },
+                "offset": "0",
                 "count": "10"
               }
             },
             "expressions": [
-              {
-                "selection": {
-                  "directReference": {
-                    "structField": {}
-                  },
-                  "rootReference": {}
-                }
-              },
-              {
-                "selection": {
-                  "directReference": {
-                    "structField": {
-                      "field": 1
-                    }
-                  },
-                  "rootReference": {}
-                }
-              },
               {
                 "scalarFunction": {
                   "functionReference": 2,

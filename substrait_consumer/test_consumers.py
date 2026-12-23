@@ -6,6 +6,7 @@ from pytest_snapshot.plugin import Snapshot
 
 from substrait_consumer.consumers.acero_consumer import AceroConsumer
 from substrait_consumer.consumers.datafusion_consumer import DataFusionConsumer
+from substrait_consumer.consumers.duckdb_consumer import DuckDBConsumer
 from substrait_consumer.functional.utils import load_json
 from substrait_consumer.functional.common import substrait_consumer_sql_test
 from substrait_consumer.producers.isthmus_producer import IsthmusProducer
@@ -23,6 +24,28 @@ def mark_consumer_tests_as_xfail(request):
     producer = request.getfixturevalue("producer")
     consumer = request.getfixturevalue("consumer")
     path = request.getfixturevalue("path")
+    if (
+        isinstance(consumer, DuckDBConsumer)
+        and isinstance(producer, IsthmusProducer)
+        and path
+        in (
+            Path("relation/set/intersect.json"),
+            Path("relation/set/union_distinct.json"),
+        )
+        and duckdb.__version__ in ("1.2.1", "1.2.2")
+    ):
+        pytest.skip(
+            reason="Isthmus set operations crash the DuckDB 1.2.1/1.2.2 Substrait extension"
+        )
+    if (
+        isinstance(consumer, DuckDBConsumer)
+        and isinstance(producer, IsthmusProducer)
+        and path == Path("relation/write/delete.json")
+        and duckdb.__version__ == "1.2.0"
+    ):
+        pytest.skip(
+            reason="Isthmus DELETE crashes the DuckDB 1.2.0 Substrait extension"
+        )
     if isinstance(consumer, AceroConsumer):
         if (
             isinstance(producer, IsthmusProducer)

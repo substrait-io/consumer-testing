@@ -18,102 +18,88 @@
     {
       "root": {
         "input": {
-          "project": {
+          "filter": {
             "input": {
-              "filter": {
-                "input": {
-                  "read": {
-                    "baseSchema": {
-                      "names": [
-                        "n_nationkey",
-                        "n_name",
-                        "n_regionkey",
-                        "n_comment"
-                      ],
-                      "struct": {
-                        "types": [
-                          {
-                            "i32": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "string": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "i32": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "string": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          }
-                        ],
-                        "nullability": "NULLABILITY_REQUIRED"
-                      }
-                    },
-                    "projection": {
-                      "select": {
-                        "structItems": [
-                          {
-                            "field": 1
-                          }
-                        ]
+              "read": {
+                "baseSchema": {
+                  "names": [
+                    "n_nationkey",
+                    "n_name",
+                    "n_regionkey",
+                    "n_comment"
+                  ],
+                  "struct": {
+                    "types": [
+                      {
+                        "i32": {
+                          "nullability": "NULLABILITY_NULLABLE"
+                        }
                       },
-                      "maintainSingularStruct": true
-                    },
-                    "namedTable": {
-                      "names": [
-                        "nation"
-                      ]
-                    }
+                      {
+                        "string": {
+                          "nullability": "NULLABILITY_NULLABLE"
+                        }
+                      },
+                      {
+                        "i32": {
+                          "nullability": "NULLABILITY_NULLABLE"
+                        }
+                      },
+                      {
+                        "string": {
+                          "nullability": "NULLABILITY_NULLABLE"
+                        }
+                      }
+                    ],
+                    "nullability": "NULLABILITY_REQUIRED"
                   }
                 },
-                "condition": {
-                  "scalarFunction": {
-                    "functionReference": 1,
-                    "outputType": {
-                      "bool": {
-                        "nullability": "NULLABILITY_NULLABLE"
-                      }
-                    },
-                    "arguments": [
+                "projection": {
+                  "select": {
+                    "structItems": [
                       {
-                        "value": {
-                          "selection": {
-                            "directReference": {
-                              "structField": {}
-                            },
-                            "rootReference": {}
-                          }
-                        }
-                      },
-                      {
-                        "value": {
-                          "literal": {
-                            "string": "A"
-                          }
-                        }
+                        "field": 1
                       }
                     ]
-                  }
+                  },
+                  "maintainSingularStruct": true
+                },
+                "namedTable": {
+                  "names": [
+                    "nation"
+                  ]
                 }
               }
             },
-            "expressions": [
-              {
-                "selection": {
-                  "directReference": {
-                    "structField": {}
+            "condition": {
+              "scalarFunction": {
+                "functionReference": 1,
+                "outputType": {
+                  "bool": {
+                    "nullability": "NULLABILITY_NULLABLE"
+                  }
+                },
+                "arguments": [
+                  {
+                    "value": {
+                      "selection": {
+                        "directReference": {
+                          "structField": {}
+                        },
+                        "rootReference": {}
+                      }
+                    }
                   },
-                  "rootReference": {}
-                }
+                  {
+                    "value": {
+                      "literal": {
+                        "string": "A"
+                      }
+                    }
+                  }
+                ]
               }
-            ]
+            }
           }
         },
         "names": [

@@ -21,6 +21,15 @@
           "sort": {
             "input": {
               "project": {
+                "common": {
+                  "emit": {
+                    "outputMapping": [
+                      2,
+                      0,
+                      1
+                    ]
+                  }
+                },
                 "input": {
                   "aggregate": {
                     "input": {
@@ -217,27 +226,7 @@
                   {
                     "selection": {
                       "directReference": {
-                        "structField": {
-                          "field": 2
-                        }
-                      },
-                      "rootReference": {}
-                    }
-                  },
-                  {
-                    "selection": {
-                      "directReference": {
                         "structField": {}
-                      },
-                      "rootReference": {}
-                    }
-                  },
-                  {
-                    "selection": {
-                      "directReference": {
-                        "structField": {
-                          "field": 1
-                        }
                       },
                       "rootReference": {}
                     }

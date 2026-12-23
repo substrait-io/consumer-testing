@@ -25,83 +25,62 @@
       "extensionFunction": {
         "extensionUriReference": 1,
         "functionAnchor": 2,
-        "name": "is_not_null:string"
-      }
-    },
-    {
-      "extensionFunction": {
-        "extensionUriReference": 2,
-        "functionAnchor": 3,
-        "name": "and:bool?"
-      }
-    },
-    {
-      "extensionFunction": {
-        "extensionUriReference": 1,
-        "functionAnchor": 4,
-        "name": "lte:i64_i64"
-      }
-    },
-    {
-      "extensionFunction": {
-        "extensionUriReference": 1,
-        "functionAnchor": 5,
-        "name": "is_not_null:i64"
-      }
-    },
-    {
-      "extensionFunction": {
-        "extensionUriReference": 1,
-        "functionAnchor": 6,
         "name": "equal:i32_i32"
       }
     },
     {
       "extensionFunction": {
         "extensionUriReference": 1,
-        "functionAnchor": 7,
+        "functionAnchor": 3,
+        "name": "lte:i64_i64"
+      }
+    },
+    {
+      "extensionFunction": {
+        "extensionUriReference": 1,
+        "functionAnchor": 4,
         "name": "gte:date_date"
       }
     },
     {
       "extensionFunction": {
         "extensionUriReference": 1,
-        "functionAnchor": 8,
+        "functionAnchor": 5,
         "name": "lt:date_date"
       }
     },
     {
       "extensionFunction": {
-        "extensionUriReference": 1,
-        "functionAnchor": 9,
-        "name": "is_not_null:date"
+        "extensionUriReference": 2,
+        "functionAnchor": 6,
+        "name": "and:bool?"
       }
     },
     {
       "extensionFunction": {
         "extensionUriReference": 1,
-        "functionAnchor": 10,
+        "functionAnchor": 7,
         "name": "equal:i64_i64"
       }
     },
     {
       "extensionFunction": {
         "extensionUriReference": 3,
-        "functionAnchor": 11,
+        "functionAnchor": 8,
         "name": "subtract:decimal_decimal"
       }
     },
     {
       "extensionFunction": {
         "extensionUriReference": 3,
-        "functionAnchor": 12,
+        "functionAnchor": 9,
         "name": "multiply:decimal_decimal"
       }
     },
     {
       "extensionFunction": {
         "extensionUriReference": 1,
-        "functionAnchor": 13,
+        "functionAnchor": 10,
         "name": "sum:decimal"
       }
     }
@@ -115,10 +94,39 @@
               "sort": {
                 "input": {
                   "project": {
+                    "common": {
+                      "emit": {
+                        "outputMapping": [
+                          0,
+                          1,
+                          7,
+                          2,
+                          4,
+                          5,
+                          3,
+                          6
+                        ]
+                      }
+                    },
                     "input": {
                       "aggregate": {
                         "input": {
                           "project": {
+                            "common": {
+                              "emit": {
+                                "outputMapping": [
+                                  11,
+                                  12,
+                                  13,
+                                  14,
+                                  15,
+                                  16,
+                                  17,
+                                  18,
+                                  19
+                                ]
+                              }
+                            },
                             "input": {
                               "join": {
                                 "left": {
@@ -238,7 +246,7 @@
                                     },
                                     "filter": {
                                       "scalarFunction": {
-                                        "functionReference": 3,
+                                        "functionReference": 1,
                                         "outputType": {
                                           "bool": {
                                             "nullability": "NULLABILITY_NULLABLE"
@@ -247,60 +255,20 @@
                                         "arguments": [
                                           {
                                             "value": {
-                                              "scalarFunction": {
-                                                "functionReference": 1,
-                                                "outputType": {
-                                                  "string": {
-                                                    "nullability": "NULLABILITY_NULLABLE"
+                                              "selection": {
+                                                "directReference": {
+                                                  "structField": {
+                                                    "field": 8
                                                   }
                                                 },
-                                                "arguments": [
-                                                  {
-                                                    "value": {
-                                                      "selection": {
-                                                        "directReference": {
-                                                          "structField": {
-                                                            "field": 8
-                                                          }
-                                                        },
-                                                        "rootReference": {}
-                                                      }
-                                                    }
-                                                  },
-                                                  {
-                                                    "value": {
-                                                      "literal": {
-                                                        "string": "R"
-                                                      }
-                                                    }
-                                                  }
-                                                ]
+                                                "rootReference": {}
                                               }
                                             }
                                           },
                                           {
                                             "value": {
-                                              "scalarFunction": {
-                                                "functionReference": 2,
-                                                "outputType": {
-                                                  "string": {
-                                                    "nullability": "NULLABILITY_NULLABLE"
-                                                  }
-                                                },
-                                                "arguments": [
-                                                  {
-                                                    "value": {
-                                                      "selection": {
-                                                        "directReference": {
-                                                          "structField": {
-                                                            "field": 8
-                                                          }
-                                                        },
-                                                        "rootReference": {}
-                                                      }
-                                                    }
-                                                  }
-                                                ]
+                                              "literal": {
+                                                "string": "R"
                                               }
                                             }
                                           }
@@ -330,76 +298,191 @@
                                 },
                                 "right": {
                                   "project": {
+                                    "common": {
+                                      "emit": {
+                                        "outputMapping": [
+                                          9,
+                                          10,
+                                          11,
+                                          12,
+                                          13,
+                                          14,
+                                          15,
+                                          16
+                                        ]
+                                      }
+                                    },
                                     "input": {
                                       "join": {
                                         "left": {
-                                          "project": {
+                                          "filter": {
                                             "input": {
-                                              "join": {
-                                                "left": {
-                                                  "read": {
-                                                    "baseSchema": {
-                                                      "names": [
-                                                        "c_custkey",
-                                                        "c_name",
-                                                        "c_address",
-                                                        "c_nationkey",
-                                                        "c_phone",
-                                                        "c_acctbal",
-                                                        "c_mktsegment",
-                                                        "c_comment"
-                                                      ],
-                                                      "struct": {
-                                                        "types": [
-                                                          {
-                                                            "i64": {
-                                                              "nullability": "NULLABILITY_NULLABLE"
-                                                            }
-                                                          },
-                                                          {
-                                                            "string": {
-                                                              "nullability": "NULLABILITY_NULLABLE"
-                                                            }
-                                                          },
-                                                          {
-                                                            "string": {
-                                                              "nullability": "NULLABILITY_NULLABLE"
-                                                            }
-                                                          },
-                                                          {
-                                                            "i32": {
-                                                              "nullability": "NULLABILITY_NULLABLE"
-                                                            }
-                                                          },
-                                                          {
-                                                            "string": {
-                                                              "nullability": "NULLABILITY_NULLABLE"
-                                                            }
-                                                          },
-                                                          {
-                                                            "decimal": {
-                                                              "scale": 2,
-                                                              "precision": 15,
-                                                              "nullability": "NULLABILITY_NULLABLE"
-                                                            }
-                                                          },
-                                                          {
-                                                            "string": {
-                                                              "nullability": "NULLABILITY_NULLABLE"
-                                                            }
-                                                          },
-                                                          {
-                                                            "string": {
-                                                              "nullability": "NULLABILITY_NULLABLE"
-                                                            }
+                                              "project": {
+                                                "common": {
+                                                  "emit": {
+                                                    "outputMapping": [
+                                                      9,
+                                                      10,
+                                                      11,
+                                                      12,
+                                                      13,
+                                                      14,
+                                                      15
+                                                    ]
+                                                  }
+                                                },
+                                                "input": {
+                                                  "join": {
+                                                    "left": {
+                                                      "read": {
+                                                        "baseSchema": {
+                                                          "names": [
+                                                            "c_custkey",
+                                                            "c_name",
+                                                            "c_address",
+                                                            "c_nationkey",
+                                                            "c_phone",
+                                                            "c_acctbal",
+                                                            "c_mktsegment",
+                                                            "c_comment"
+                                                          ],
+                                                          "struct": {
+                                                            "types": [
+                                                              {
+                                                                "i64": {
+                                                                  "nullability": "NULLABILITY_NULLABLE"
+                                                                }
+                                                              },
+                                                              {
+                                                                "string": {
+                                                                  "nullability": "NULLABILITY_NULLABLE"
+                                                                }
+                                                              },
+                                                              {
+                                                                "string": {
+                                                                  "nullability": "NULLABILITY_NULLABLE"
+                                                                }
+                                                              },
+                                                              {
+                                                                "i32": {
+                                                                  "nullability": "NULLABILITY_NULLABLE"
+                                                                }
+                                                              },
+                                                              {
+                                                                "string": {
+                                                                  "nullability": "NULLABILITY_NULLABLE"
+                                                                }
+                                                              },
+                                                              {
+                                                                "decimal": {
+                                                                  "scale": 2,
+                                                                  "precision": 15,
+                                                                  "nullability": "NULLABILITY_NULLABLE"
+                                                                }
+                                                              },
+                                                              {
+                                                                "string": {
+                                                                  "nullability": "NULLABILITY_NULLABLE"
+                                                                }
+                                                              },
+                                                              {
+                                                                "string": {
+                                                                  "nullability": "NULLABILITY_NULLABLE"
+                                                                }
+                                                              }
+                                                            ],
+                                                            "nullability": "NULLABILITY_REQUIRED"
                                                           }
-                                                        ],
-                                                        "nullability": "NULLABILITY_REQUIRED"
+                                                        },
+                                                        "projection": {
+                                                          "select": {
+                                                            "structItems": [
+                                                              {},
+                                                              {
+                                                                "field": 3
+                                                              },
+                                                              {
+                                                                "field": 1
+                                                              },
+                                                              {
+                                                                "field": 5
+                                                              },
+                                                              {
+                                                                "field": 4
+                                                              },
+                                                              {
+                                                                "field": 2
+                                                              },
+                                                              {
+                                                                "field": 7
+                                                              }
+                                                            ]
+                                                          },
+                                                          "maintainSingularStruct": true
+                                                        },
+                                                        "namedTable": {
+                                                          "names": [
+                                                            "customer"
+                                                          ]
+                                                        }
                                                       }
                                                     },
-                                                    "filter": {
+                                                    "right": {
+                                                      "read": {
+                                                        "baseSchema": {
+                                                          "names": [
+                                                            "n_nationkey",
+                                                            "n_name",
+                                                            "n_regionkey",
+                                                            "n_comment"
+                                                          ],
+                                                          "struct": {
+                                                            "types": [
+                                                              {
+                                                                "i32": {
+                                                                  "nullability": "NULLABILITY_NULLABLE"
+                                                                }
+                                                              },
+                                                              {
+                                                                "string": {
+                                                                  "nullability": "NULLABILITY_NULLABLE"
+                                                                }
+                                                              },
+                                                              {
+                                                                "i32": {
+                                                                  "nullability": "NULLABILITY_NULLABLE"
+                                                                }
+                                                              },
+                                                              {
+                                                                "string": {
+                                                                  "nullability": "NULLABILITY_NULLABLE"
+                                                                }
+                                                              }
+                                                            ],
+                                                            "nullability": "NULLABILITY_REQUIRED"
+                                                          }
+                                                        },
+                                                        "projection": {
+                                                          "select": {
+                                                            "structItems": [
+                                                              {},
+                                                              {
+                                                                "field": 1
+                                                              }
+                                                            ]
+                                                          },
+                                                          "maintainSingularStruct": true
+                                                        },
+                                                        "namedTable": {
+                                                          "names": [
+                                                            "nation"
+                                                          ]
+                                                        }
+                                                      }
+                                                    },
+                                                    "expression": {
                                                       "scalarFunction": {
-                                                        "functionReference": 3,
+                                                        "functionReference": 2,
                                                         "outputType": {
                                                           "bool": {
                                                             "nullability": "NULLABILITY_NULLABLE"
@@ -408,277 +491,135 @@
                                                         "arguments": [
                                                           {
                                                             "value": {
-                                                              "scalarFunction": {
-                                                                "functionReference": 4,
-                                                                "outputType": {
-                                                                  "i64": {
-                                                                    "nullability": "NULLABILITY_NULLABLE"
+                                                              "selection": {
+                                                                "directReference": {
+                                                                  "structField": {
+                                                                    "field": 1
                                                                   }
                                                                 },
-                                                                "arguments": [
-                                                                  {
-                                                                    "value": {
-                                                                      "selection": {
-                                                                        "directReference": {
-                                                                          "structField": {}
-                                                                        },
-                                                                        "rootReference": {}
-                                                                      }
-                                                                    }
-                                                                  },
-                                                                  {
-                                                                    "value": {
-                                                                      "literal": {
-                                                                        "i64": "14999"
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                ]
+                                                                "rootReference": {}
                                                               }
                                                             }
                                                           },
                                                           {
                                                             "value": {
-                                                              "scalarFunction": {
-                                                                "functionReference": 5,
-                                                                "outputType": {
-                                                                  "i64": {
-                                                                    "nullability": "NULLABILITY_NULLABLE"
+                                                              "selection": {
+                                                                "directReference": {
+                                                                  "structField": {
+                                                                    "field": 7
                                                                   }
                                                                 },
-                                                                "arguments": [
-                                                                  {
-                                                                    "value": {
-                                                                      "selection": {
-                                                                        "directReference": {
-                                                                          "structField": {}
-                                                                        },
-                                                                        "rootReference": {}
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                ]
+                                                                "rootReference": {}
                                                               }
                                                             }
                                                           }
                                                         ]
                                                       }
                                                     },
-                                                    "projection": {
-                                                      "select": {
-                                                        "structItems": [
-                                                          {},
-                                                          {
-                                                            "field": 3
-                                                          },
-                                                          {
-                                                            "field": 1
-                                                          },
-                                                          {
-                                                            "field": 5
-                                                          },
-                                                          {
-                                                            "field": 4
-                                                          },
-                                                          {
-                                                            "field": 2
-                                                          },
-                                                          {
-                                                            "field": 7
-                                                          }
-                                                        ]
-                                                      },
-                                                      "maintainSingularStruct": true
-                                                    },
-                                                    "namedTable": {
-                                                      "names": [
-                                                        "customer"
-                                                      ]
-                                                    }
+                                                    "type": "JOIN_TYPE_INNER"
                                                   }
                                                 },
-                                                "right": {
-                                                  "read": {
-                                                    "baseSchema": {
-                                                      "names": [
-                                                        "n_nationkey",
-                                                        "n_name",
-                                                        "n_regionkey",
-                                                        "n_comment"
-                                                      ],
-                                                      "struct": {
-                                                        "types": [
-                                                          {
-                                                            "i32": {
-                                                              "nullability": "NULLABILITY_NULLABLE"
-                                                            }
-                                                          },
-                                                          {
-                                                            "string": {
-                                                              "nullability": "NULLABILITY_NULLABLE"
-                                                            }
-                                                          },
-                                                          {
-                                                            "i32": {
-                                                              "nullability": "NULLABILITY_NULLABLE"
-                                                            }
-                                                          },
-                                                          {
-                                                            "string": {
-                                                              "nullability": "NULLABILITY_NULLABLE"
-                                                            }
-                                                          }
-                                                        ],
-                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                      }
-                                                    },
-                                                    "projection": {
-                                                      "select": {
-                                                        "structItems": [
-                                                          {},
-                                                          {
-                                                            "field": 1
-                                                          }
-                                                        ]
+                                                "expressions": [
+                                                  {
+                                                    "selection": {
+                                                      "directReference": {
+                                                        "structField": {}
                                                       },
-                                                      "maintainSingularStruct": true
-                                                    },
-                                                    "namedTable": {
-                                                      "names": [
-                                                        "nation"
-                                                      ]
+                                                      "rootReference": {}
                                                     }
-                                                  }
-                                                },
-                                                "expression": {
-                                                  "scalarFunction": {
-                                                    "functionReference": 6,
-                                                    "outputType": {
-                                                      "bool": {
-                                                        "nullability": "NULLABILITY_NULLABLE"
-                                                      }
-                                                    },
-                                                    "arguments": [
-                                                      {
-                                                        "value": {
-                                                          "selection": {
-                                                            "directReference": {
-                                                              "structField": {
-                                                                "field": 1
-                                                              }
-                                                            },
-                                                            "rootReference": {}
-                                                          }
+                                                  },
+                                                  {
+                                                    "selection": {
+                                                      "directReference": {
+                                                        "structField": {
+                                                          "field": 2
                                                         }
                                                       },
-                                                      {
-                                                        "value": {
-                                                          "selection": {
-                                                            "directReference": {
-                                                              "structField": {
-                                                                "field": 7
-                                                              }
-                                                            },
-                                                            "rootReference": {}
-                                                          }
+                                                      "rootReference": {}
+                                                    }
+                                                  },
+                                                  {
+                                                    "selection": {
+                                                      "directReference": {
+                                                        "structField": {
+                                                          "field": 3
                                                         }
-                                                      }
-                                                    ]
+                                                      },
+                                                      "rootReference": {}
+                                                    }
+                                                  },
+                                                  {
+                                                    "selection": {
+                                                      "directReference": {
+                                                        "structField": {
+                                                          "field": 4
+                                                        }
+                                                      },
+                                                      "rootReference": {}
+                                                    }
+                                                  },
+                                                  {
+                                                    "selection": {
+                                                      "directReference": {
+                                                        "structField": {
+                                                          "field": 5
+                                                        }
+                                                      },
+                                                      "rootReference": {}
+                                                    }
+                                                  },
+                                                  {
+                                                    "selection": {
+                                                      "directReference": {
+                                                        "structField": {
+                                                          "field": 6
+                                                        }
+                                                      },
+                                                      "rootReference": {}
+                                                    }
+                                                  },
+                                                  {
+                                                    "selection": {
+                                                      "directReference": {
+                                                        "structField": {
+                                                          "field": 8
+                                                        }
+                                                      },
+                                                      "rootReference": {}
+                                                    }
                                                   }
-                                                },
-                                                "type": "JOIN_TYPE_INNER"
+                                                ]
                                               }
                                             },
-                                            "expressions": [
-                                              {
-                                                "selection": {
-                                                  "directReference": {
-                                                    "structField": {}
-                                                  },
-                                                  "rootReference": {}
-                                                }
-                                              },
-                                              {
-                                                "selection": {
-                                                  "directReference": {
-                                                    "structField": {
-                                                      "field": 1
+                                            "condition": {
+                                              "scalarFunction": {
+                                                "functionReference": 3,
+                                                "outputType": {
+                                                  "bool": {
+                                                    "nullability": "NULLABILITY_NULLABLE"
+                                                  }
+                                                },
+                                                "arguments": [
+                                                  {
+                                                    "value": {
+                                                      "selection": {
+                                                        "directReference": {
+                                                          "structField": {}
+                                                        },
+                                                        "rootReference": {}
+                                                      }
                                                     }
                                                   },
-                                                  "rootReference": {}
-                                                }
-                                              },
-                                              {
-                                                "selection": {
-                                                  "directReference": {
-                                                    "structField": {
-                                                      "field": 2
+                                                  {
+                                                    "value": {
+                                                      "literal": {
+                                                        "i64": "14999"
+                                                      }
                                                     }
-                                                  },
-                                                  "rootReference": {}
-                                                }
-                                              },
-                                              {
-                                                "selection": {
-                                                  "directReference": {
-                                                    "structField": {
-                                                      "field": 3
-                                                    }
-                                                  },
-                                                  "rootReference": {}
-                                                }
-                                              },
-                                              {
-                                                "selection": {
-                                                  "directReference": {
-                                                    "structField": {
-                                                      "field": 4
-                                                    }
-                                                  },
-                                                  "rootReference": {}
-                                                }
-                                              },
-                                              {
-                                                "selection": {
-                                                  "directReference": {
-                                                    "structField": {
-                                                      "field": 5
-                                                    }
-                                                  },
-                                                  "rootReference": {}
-                                                }
-                                              },
-                                              {
-                                                "selection": {
-                                                  "directReference": {
-                                                    "structField": {
-                                                      "field": 6
-                                                    }
-                                                  },
-                                                  "rootReference": {}
-                                                }
-                                              },
-                                              {
-                                                "selection": {
-                                                  "directReference": {
-                                                    "structField": {
-                                                      "field": 7
-                                                    }
-                                                  },
-                                                  "rootReference": {}
-                                                }
-                                              },
-                                              {
-                                                "selection": {
-                                                  "directReference": {
-                                                    "structField": {
-                                                      "field": 8
-                                                    }
-                                                  },
-                                                  "rootReference": {}
-                                                }
+                                                  }
+                                                ]
                                               }
-                                            ]
+                                            }
                                           }
                                         },
                                         "right": {
@@ -750,7 +691,7 @@
                                             },
                                             "filter": {
                                               "scalarFunction": {
-                                                "functionReference": 3,
+                                                "functionReference": 6,
                                                 "outputType": {
                                                   "bool": {
                                                     "nullability": "NULLABILITY_NULLABLE"
@@ -760,89 +701,9 @@
                                                   {
                                                     "value": {
                                                       "scalarFunction": {
-                                                        "functionReference": 3,
+                                                        "functionReference": 4,
                                                         "outputType": {
                                                           "bool": {
-                                                            "nullability": "NULLABILITY_NULLABLE"
-                                                          }
-                                                        },
-                                                        "arguments": [
-                                                          {
-                                                            "value": {
-                                                              "scalarFunction": {
-                                                                "functionReference": 7,
-                                                                "outputType": {
-                                                                  "date": {
-                                                                    "nullability": "NULLABILITY_NULLABLE"
-                                                                  }
-                                                                },
-                                                                "arguments": [
-                                                                  {
-                                                                    "value": {
-                                                                      "selection": {
-                                                                        "directReference": {
-                                                                          "structField": {
-                                                                            "field": 4
-                                                                          }
-                                                                        },
-                                                                        "rootReference": {}
-                                                                      }
-                                                                    }
-                                                                  },
-                                                                  {
-                                                                    "value": {
-                                                                      "literal": {
-                                                                        "date": 8674
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                ]
-                                                              }
-                                                            }
-                                                          },
-                                                          {
-                                                            "value": {
-                                                              "scalarFunction": {
-                                                                "functionReference": 8,
-                                                                "outputType": {
-                                                                  "date": {
-                                                                    "nullability": "NULLABILITY_NULLABLE"
-                                                                  }
-                                                                },
-                                                                "arguments": [
-                                                                  {
-                                                                    "value": {
-                                                                      "selection": {
-                                                                        "directReference": {
-                                                                          "structField": {
-                                                                            "field": 4
-                                                                          }
-                                                                        },
-                                                                        "rootReference": {}
-                                                                      }
-                                                                    }
-                                                                  },
-                                                                  {
-                                                                    "value": {
-                                                                      "literal": {
-                                                                        "date": 8766
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                ]
-                                                              }
-                                                            }
-                                                          }
-                                                        ]
-                                                      }
-                                                    }
-                                                  },
-                                                  {
-                                                    "value": {
-                                                      "scalarFunction": {
-                                                        "functionReference": 9,
-                                                        "outputType": {
-                                                          "date": {
                                                             "nullability": "NULLABILITY_NULLABLE"
                                                           }
                                                         },
@@ -856,6 +717,46 @@
                                                                   }
                                                                 },
                                                                 "rootReference": {}
+                                                              }
+                                                            }
+                                                          },
+                                                          {
+                                                            "value": {
+                                                              "literal": {
+                                                                "date": 8674
+                                                              }
+                                                            }
+                                                          }
+                                                        ]
+                                                      }
+                                                    }
+                                                  },
+                                                  {
+                                                    "value": {
+                                                      "scalarFunction": {
+                                                        "functionReference": 5,
+                                                        "outputType": {
+                                                          "bool": {
+                                                            "nullability": "NULLABILITY_NULLABLE"
+                                                          }
+                                                        },
+                                                        "arguments": [
+                                                          {
+                                                            "value": {
+                                                              "selection": {
+                                                                "directReference": {
+                                                                  "structField": {
+                                                                    "field": 4
+                                                                  }
+                                                                },
+                                                                "rootReference": {}
+                                                              }
+                                                            }
+                                                          },
+                                                          {
+                                                            "value": {
+                                                              "literal": {
+                                                                "date": 8766
                                                               }
                                                             }
                                                           }
@@ -886,7 +787,7 @@
                                         },
                                         "expression": {
                                           "scalarFunction": {
-                                            "functionReference": 10,
+                                            "functionReference": 7,
                                             "outputType": {
                                               "bool": {
                                                 "nullability": "NULLABILITY_NULLABLE"
@@ -908,7 +809,7 @@
                                                   "selection": {
                                                     "directReference": {
                                                       "structField": {
-                                                        "field": 9
+                                                        "field": 7
                                                       }
                                                     },
                                                     "rootReference": {}
@@ -994,37 +895,7 @@
                                         "selection": {
                                           "directReference": {
                                             "structField": {
-                                              "field": 7
-                                            }
-                                          },
-                                          "rootReference": {}
-                                        }
-                                      },
-                                      {
-                                        "selection": {
-                                          "directReference": {
-                                            "structField": {
                                               "field": 8
-                                            }
-                                          },
-                                          "rootReference": {}
-                                        }
-                                      },
-                                      {
-                                        "selection": {
-                                          "directReference": {
-                                            "structField": {
-                                              "field": 9
-                                            }
-                                          },
-                                          "rootReference": {}
-                                        }
-                                      },
-                                      {
-                                        "selection": {
-                                          "directReference": {
-                                            "structField": {
-                                              "field": 10
                                             }
                                           },
                                           "rootReference": {}
@@ -1035,7 +906,7 @@
                                 },
                                 "expression": {
                                   "scalarFunction": {
-                                    "functionReference": 10,
+                                    "functionReference": 7,
                                     "outputType": {
                                       "bool": {
                                         "nullability": "NULLABILITY_NULLABLE"
@@ -1057,7 +928,7 @@
                                           "selection": {
                                             "directReference": {
                                               "structField": {
-                                                "field": 13
+                                                "field": 10
                                               }
                                             },
                                             "rootReference": {}
@@ -1071,14 +942,6 @@
                               }
                             },
                             "expressions": [
-                              {
-                                "selection": {
-                                  "directReference": {
-                                    "structField": {}
-                                  },
-                                  "rootReference": {}
-                                }
-                              },
                               {
                                 "selection": {
                                   "directReference": {
@@ -1099,92 +962,6 @@
                                   "rootReference": {}
                                 }
                               },
-                              {
-                                "selection": {
-                                  "directReference": {
-                                    "structField": {
-                                      "field": 3
-                                    }
-                                  },
-                                  "rootReference": {}
-                                }
-                              },
-                              {
-                                "selection": {
-                                  "directReference": {
-                                    "structField": {
-                                      "field": 5
-                                    }
-                                  },
-                                  "rootReference": {}
-                                }
-                              },
-                              {
-                                "selection": {
-                                  "directReference": {
-                                    "structField": {
-                                      "field": 6
-                                    }
-                                  },
-                                  "rootReference": {}
-                                }
-                              },
-                              {
-                                "selection": {
-                                  "directReference": {
-                                    "structField": {
-                                      "field": 7
-                                    }
-                                  },
-                                  "rootReference": {}
-                                }
-                              },
-                              {
-                                "selection": {
-                                  "directReference": {
-                                    "structField": {
-                                      "field": 8
-                                    }
-                                  },
-                                  "rootReference": {}
-                                }
-                              },
-                              {
-                                "selection": {
-                                  "directReference": {
-                                    "structField": {
-                                      "field": 9
-                                    }
-                                  },
-                                  "rootReference": {}
-                                }
-                              },
-                              {
-                                "selection": {
-                                  "directReference": {
-                                    "structField": {
-                                      "field": 11
-                                    }
-                                  },
-                                  "rootReference": {}
-                                }
-                              },
-                              {
-                                "selection": {
-                                  "directReference": {
-                                    "structField": {
-                                      "field": 13
-                                    }
-                                  },
-                                  "rootReference": {}
-                                }
-                              }
-                            ]
-                          }
-                        },
-                        "groupings": [
-                          {
-                            "groupingExpressions": [
                               {
                                 "selection": {
                                   "directReference": {
@@ -1229,16 +1006,6 @@
                                 "selection": {
                                   "directReference": {
                                     "structField": {
-                                      "field": 9
-                                    }
-                                  },
-                                  "rootReference": {}
-                                }
-                              },
-                              {
-                                "selection": {
-                                  "directReference": {
-                                    "structField": {
                                       "field": 7
                                     }
                                   },
@@ -1254,6 +1021,92 @@
                                   },
                                   "rootReference": {}
                                 }
+                              },
+                              {
+                                "selection": {
+                                  "directReference": {
+                                    "structField": {
+                                      "field": 9
+                                    }
+                                  },
+                                  "rootReference": {}
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "groupings": [
+                          {
+                            "groupingExpressions": [
+                              {
+                                "selection": {
+                                  "directReference": {
+                                    "structField": {
+                                      "field": 2
+                                    }
+                                  },
+                                  "rootReference": {}
+                                }
+                              },
+                              {
+                                "selection": {
+                                  "directReference": {
+                                    "structField": {
+                                      "field": 3
+                                    }
+                                  },
+                                  "rootReference": {}
+                                }
+                              },
+                              {
+                                "selection": {
+                                  "directReference": {
+                                    "structField": {
+                                      "field": 4
+                                    }
+                                  },
+                                  "rootReference": {}
+                                }
+                              },
+                              {
+                                "selection": {
+                                  "directReference": {
+                                    "structField": {
+                                      "field": 5
+                                    }
+                                  },
+                                  "rootReference": {}
+                                }
+                              },
+                              {
+                                "selection": {
+                                  "directReference": {
+                                    "structField": {
+                                      "field": 8
+                                    }
+                                  },
+                                  "rootReference": {}
+                                }
+                              },
+                              {
+                                "selection": {
+                                  "directReference": {
+                                    "structField": {
+                                      "field": 6
+                                    }
+                                  },
+                                  "rootReference": {}
+                                }
+                              },
+                              {
+                                "selection": {
+                                  "directReference": {
+                                    "structField": {
+                                      "field": 7
+                                    }
+                                  },
+                                  "rootReference": {}
+                                }
                               }
                             ]
                           }
@@ -1261,7 +1114,7 @@
                         "measures": [
                           {
                             "measure": {
-                              "functionReference": 13,
+                              "functionReference": 10,
                               "outputType": {
                                 "decimal": {
                                   "scale": 4,
@@ -1273,7 +1126,7 @@
                                 {
                                   "value": {
                                     "scalarFunction": {
-                                      "functionReference": 12,
+                                      "functionReference": 9,
                                       "outputType": {
                                         "decimal": {
                                           "scale": 4,
@@ -1286,9 +1139,7 @@
                                           "value": {
                                             "selection": {
                                               "directReference": {
-                                                "structField": {
-                                                  "field": 1
-                                                }
+                                                "structField": {}
                                               },
                                               "rootReference": {}
                                             }
@@ -1297,7 +1148,7 @@
                                         {
                                           "value": {
                                             "scalarFunction": {
-                                              "functionReference": 11,
+                                              "functionReference": 8,
                                               "outputType": {
                                                 "decimal": {
                                                   "scale": 2,
@@ -1322,7 +1173,7 @@
                                                     "selection": {
                                                       "directReference": {
                                                         "structField": {
-                                                          "field": 2
+                                                          "field": 1
                                                         }
                                                       },
                                                       "rootReference": {}
@@ -1351,76 +1202,6 @@
                           },
                           "rootReference": {}
                         }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 1
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 7
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 2
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 4
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 5
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 3
-                            }
-                          },
-                          "rootReference": {}
-                        }
-                      },
-                      {
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 6
-                            }
-                          },
-                          "rootReference": {}
-                        }
                       }
                     ]
                   }
@@ -1442,6 +1223,7 @@
                 ]
               }
             },
+            "offset": "0",
             "count": "20"
           }
         },

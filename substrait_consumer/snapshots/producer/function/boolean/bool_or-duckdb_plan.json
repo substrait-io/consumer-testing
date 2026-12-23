@@ -18,97 +18,83 @@
     {
       "root": {
         "input": {
-          "project": {
+          "aggregate": {
             "input": {
-              "aggregate": {
-                "input": {
-                  "read": {
-                    "baseSchema": {
-                      "names": [
-                        "a",
-                        "b",
-                        "c",
-                        "d"
-                      ],
-                      "struct": {
-                        "types": [
-                          {
-                            "i64": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "i64": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "bool": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "bool": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          }
-                        ],
-                        "nullability": "NULLABILITY_REQUIRED"
-                      }
-                    },
-                    "projection": {
-                      "select": {
-                        "structItems": [
-                          {
-                            "field": 2
-                          }
-                        ]
+              "read": {
+                "baseSchema": {
+                  "names": [
+                    "a",
+                    "b",
+                    "c",
+                    "d"
+                  ],
+                  "struct": {
+                    "types": [
+                      {
+                        "i64": {
+                          "nullability": "NULLABILITY_NULLABLE"
+                        }
                       },
-                      "maintainSingularStruct": true
-                    },
-                    "namedTable": {
-                      "names": [
-                        "t"
-                      ]
-                    }
-                  }
-                },
-                "groupings": [
-                  {}
-                ],
-                "measures": [
-                  {
-                    "measure": {
-                      "functionReference": 1,
-                      "outputType": {
+                      {
+                        "i64": {
+                          "nullability": "NULLABILITY_NULLABLE"
+                        }
+                      },
+                      {
                         "bool": {
                           "nullability": "NULLABILITY_NULLABLE"
                         }
                       },
-                      "arguments": [
-                        {
-                          "value": {
-                            "selection": {
-                              "directReference": {
-                                "structField": {}
-                              },
-                              "rootReference": {}
-                            }
-                          }
+                      {
+                        "bool": {
+                          "nullability": "NULLABILITY_NULLABLE"
                         }
-                      ]
-                    }
+                      }
+                    ],
+                    "nullability": "NULLABILITY_REQUIRED"
                   }
-                ]
+                },
+                "projection": {
+                  "select": {
+                    "structItems": [
+                      {
+                        "field": 2
+                      }
+                    ]
+                  },
+                  "maintainSingularStruct": true
+                },
+                "namedTable": {
+                  "names": [
+                    "t"
+                  ]
+                }
               }
             },
-            "expressions": [
+            "groupings": [
+              {}
+            ],
+            "measures": [
               {
-                "selection": {
-                  "directReference": {
-                    "structField": {}
+                "measure": {
+                  "functionReference": 1,
+                  "outputType": {
+                    "bool": {
+                      "nullability": "NULLABILITY_NULLABLE"
+                    }
                   },
-                  "rootReference": {}
+                  "arguments": [
+                    {
+                      "value": {
+                        "selection": {
+                          "directReference": {
+                            "structField": {}
+                          },
+                          "rootReference": {}
+                        }
+                      }
+                    }
+                  ]
                 }
               }
             ]

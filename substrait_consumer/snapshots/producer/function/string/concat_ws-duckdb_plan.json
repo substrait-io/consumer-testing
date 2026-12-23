@@ -12,6 +12,13 @@
       "root": {
         "input": {
           "project": {
+            "common": {
+              "emit": {
+                "outputMapping": [
+                  2
+                ]
+              }
+            },
             "input": {
               "read": {
                 "baseSchema": {

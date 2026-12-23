@@ -92,18 +92,11 @@
                     }
                   }
                 },
+                "offset": "0",
                 "count": "10"
               }
             },
             "expressions": [
-              {
-                "selection": {
-                  "directReference": {
-                    "structField": {}
-                  },
-                  "rootReference": {}
-                }
-              },
               {
                 "scalarFunction": {
                   "functionReference": 2,
