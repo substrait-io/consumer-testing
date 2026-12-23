@@ -82,10 +82,15 @@
               }]
             }
           },
+          "offset": "0",
           "count": "1"
         }
       },
       "names": ["O_ORDERKEY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

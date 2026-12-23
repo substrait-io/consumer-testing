@@ -6,6 +6,7 @@
   "extensions": [{
     "extensionFunction": {
       "extensionUriReference": 1,
+      "functionAnchor": 1,
       "name": "lt:any_any"
     }
   }],
@@ -72,6 +73,7 @@
                   },
                   "condition": {
                     "scalarFunction": {
+                      "functionReference": 1,
                       "outputType": {
                         "bool": {
                           "nullability": "NULLABILITY_REQUIRED"
@@ -91,18 +93,8 @@
                         }
                       }, {
                         "value": {
-                          "cast": {
-                            "type": {
-                              "i64": {
-                                "nullability": "NULLABILITY_REQUIRED"
-                              }
-                            },
-                            "input": {
-                              "literal": {
-                                "i32": 10
-                              }
-                            },
-                            "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
+                          "literal": {
+                            "i64": "10"
                           }
                         }
                       }]
@@ -140,5 +132,9 @@
       },
       "names": ["PS_AVAILQTY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

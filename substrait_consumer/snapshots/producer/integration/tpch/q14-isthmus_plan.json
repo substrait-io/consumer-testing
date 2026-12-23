@@ -684,5 +684,9 @@
       },
       "names": ["PROMO_REVENUE"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

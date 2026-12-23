@@ -9,12 +9,13 @@
   "extensions": [{
     "extensionFunction": {
       "extensionUriReference": 1,
+      "functionAnchor": 1,
       "name": "count:"
     }
   }, {
     "extensionFunction": {
       "extensionUriReference": 2,
-      "functionAnchor": 1,
+      "functionAnchor": 2,
       "name": "gt:any_any"
     }
   }],
@@ -162,6 +163,7 @@
                   }],
                   "measures": [{
                     "measure": {
+                      "functionReference": 1,
                       "phase": "AGGREGATION_PHASE_INITIAL_TO_RESULT",
                       "outputType": {
                         "i64": {
@@ -175,7 +177,7 @@
               },
               "condition": {
                 "scalarFunction": {
-                  "functionReference": 1,
+                  "functionReference": 2,
                   "outputType": {
                     "bool": {
                       "nullability": "NULLABILITY_REQUIRED"
@@ -195,18 +197,8 @@
                     }
                   }, {
                     "value": {
-                      "cast": {
-                        "type": {
-                          "i64": {
-                            "nullability": "NULLABILITY_REQUIRED"
-                          }
-                        },
-                        "input": {
-                          "literal": {
-                            "i32": 12100
-                          }
-                        },
-                        "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
+                      "literal": {
+                        "i64": "12100"
                       }
                     }
                   }]
@@ -231,5 +223,9 @@
       },
       "names": ["L_QUANTITY", "EXPR$1"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

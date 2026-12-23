@@ -6,6 +6,7 @@
   "extensions": [{
     "extensionFunction": {
       "extensionUriReference": 1,
+      "functionAnchor": 1,
       "name": "multiply:dec_dec"
     }
   }],
@@ -120,10 +121,11 @@
             }
           }, {
             "scalarFunction": {
+              "functionReference": 1,
               "outputType": {
                 "decimal": {
                   "scale": 2,
-                  "precision": 19,
+                  "precision": 25,
                   "nullability": "NULLABILITY_REQUIRED"
                 }
               },
@@ -164,5 +166,9 @@
       },
       "names": ["L_QUANTITY", "MULTI_PRICE"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

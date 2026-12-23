@@ -15,7 +15,7 @@ jobs:
         with:
           cache: 'pip'
       - name: Install darker
-        run: pip install darker
+        run: pip install 'darker[black]'
       - name: Run darker
         run: |
           darker --revision origin/main . --diff --check || (echo "Formatting of changed lines does not respect 'black'. Please run 'darker --revision origin/main .' and commit the changes."; false)

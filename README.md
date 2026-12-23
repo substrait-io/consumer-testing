@@ -52,12 +52,16 @@ the [support matrix](SUPPORT_MATRIX.md) is used instead.
 # Setup
 Create and activate your conda environment with python3.12:
 ```commandline
-conda create -y -n substrait_consumer_testing -c conda-forge python=3.12 openjdk
+conda create -y -n substrait_consumer_testing -c conda-forge python=3.12 openjdk=17
 conda activate substrait_consumer_testing
 ```
 *Note: Java is used by Jpype to access the Isthmus producer.  
 JPype should work with all versions of Java but to see details on which versions are 
 officially supported see https://jpype.readthedocs.io/en/latest/install.html*
+
+Building Isthmus also requires a JDK 11 compiler alongside JDK 17, which runs
+Gradle and the tests. If Gradle cannot discover the installations, list their
+paths in `org.gradle.java.installations.paths` in `~/.gradle/gradle.properties`.
 
 Install requirements from the top level directory:
 ```commandline

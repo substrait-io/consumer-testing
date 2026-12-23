@@ -98,5 +98,9 @@
       },
       "names": ["A", "ABS_A"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

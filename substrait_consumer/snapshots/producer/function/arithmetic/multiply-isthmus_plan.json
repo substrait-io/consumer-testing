@@ -120,5 +120,9 @@
       },
       "names": ["PS_PARTKEY", "MULTIPLY_KEY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }
