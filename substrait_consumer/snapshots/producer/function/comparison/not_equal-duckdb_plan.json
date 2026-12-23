@@ -20,60 +20,41 @@
         "input": {
           "project": {
             "input": {
-              "filter": {
-                "input": {
-                  "read": {
-                    "baseSchema": {
-                      "names": [
-                        "n_nationkey",
-                        "n_name",
-                        "n_regionkey",
-                        "n_comment"
-                      ],
-                      "struct": {
-                        "types": [
-                          {
-                            "i32": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "string": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "i32": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "string": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          }
-                        ],
-                        "nullability": "NULLABILITY_REQUIRED"
-                      }
-                    },
-                    "projection": {
-                      "select": {
-                        "structItems": [
-                          {
-                            "field": 1
-                          }
-                        ]
+              "read": {
+                "baseSchema": {
+                  "names": [
+                    "n_nationkey",
+                    "n_name",
+                    "n_regionkey",
+                    "n_comment"
+                  ],
+                  "struct": {
+                    "types": [
+                      {
+                        "i32": {
+                          "nullability": "NULLABILITY_NULLABLE"
+                        }
                       },
-                      "maintainSingularStruct": true
-                    },
-                    "namedTable": {
-                      "names": [
-                        "nation"
-                      ]
-                    }
+                      {
+                        "string": {
+                          "nullability": "NULLABILITY_NULLABLE"
+                        }
+                      },
+                      {
+                        "i32": {
+                          "nullability": "NULLABILITY_NULLABLE"
+                        }
+                      },
+                      {
+                        "string": {
+                          "nullability": "NULLABILITY_NULLABLE"
+                        }
+                      }
+                    ],
+                    "nullability": "NULLABILITY_REQUIRED"
                   }
                 },
-                "condition": {
+                "filter": {
                   "scalarFunction": {
                     "functionReference": 1,
                     "outputType": {
@@ -86,7 +67,9 @@
                         "value": {
                           "selection": {
                             "directReference": {
-                              "structField": {}
+                              "structField": {
+                                "field": 1
+                              }
                             },
                             "rootReference": {}
                           }
@@ -101,6 +84,21 @@
                       }
                     ]
                   }
+                },
+                "projection": {
+                  "select": {
+                    "structItems": [
+                      {
+                        "field": 1
+                      }
+                    ]
+                  },
+                  "maintainSingularStruct": true
+                },
+                "namedTable": {
+                  "names": [
+                    "nation"
+                  ]
                 }
               }
             },

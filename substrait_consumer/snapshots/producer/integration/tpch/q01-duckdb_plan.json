@@ -6,14 +6,10 @@
     },
     {
       "extensionUriAnchor": 2,
-      "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/functions_boolean.yaml"
-    },
-    {
-      "extensionUriAnchor": 3,
       "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/functions_arithmetic_decimal.yaml"
     },
     {
-      "extensionUriAnchor": 4,
+      "extensionUriAnchor": 3,
       "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/functions_aggregate_generic.yaml"
     }
   ],
@@ -27,57 +23,43 @@
     },
     {
       "extensionFunction": {
-        "extensionUriReference": 1,
+        "extensionUriReference": 2,
         "functionAnchor": 2,
-        "name": "is_not_null:date"
+        "name": "subtract:decimal_decimal"
       }
     },
     {
       "extensionFunction": {
         "extensionUriReference": 2,
         "functionAnchor": 3,
-        "name": "and:bool?"
-      }
-    },
-    {
-      "extensionFunction": {
-        "extensionUriReference": 3,
-        "functionAnchor": 4,
-        "name": "subtract:decimal_decimal"
-      }
-    },
-    {
-      "extensionFunction": {
-        "extensionUriReference": 3,
-        "functionAnchor": 5,
         "name": "multiply:decimal_decimal"
       }
     },
     {
       "extensionFunction": {
         "extensionUriReference": 1,
-        "functionAnchor": 6,
+        "functionAnchor": 4,
         "name": "sum:decimal"
       }
     },
     {
       "extensionFunction": {
-        "extensionUriReference": 3,
-        "functionAnchor": 7,
+        "extensionUriReference": 2,
+        "functionAnchor": 5,
         "name": "add:decimal_decimal"
       }
     },
     {
       "extensionFunction": {
         "extensionUriReference": 1,
-        "functionAnchor": 8,
+        "functionAnchor": 6,
         "name": "avg:decimal"
       }
     },
     {
       "extensionFunction": {
-        "extensionUriReference": 4,
-        "functionAnchor": 9,
+        "extensionUriReference": 3,
+        "functionAnchor": 7,
         "name": "count"
       }
     }
@@ -210,7 +192,7 @@
                             },
                             "filter": {
                               "scalarFunction": {
-                                "functionReference": 3,
+                                "functionReference": 1,
                                 "outputType": {
                                   "bool": {
                                     "nullability": "NULLABILITY_NULLABLE"
@@ -219,60 +201,20 @@
                                 "arguments": [
                                   {
                                     "value": {
-                                      "scalarFunction": {
-                                        "functionReference": 1,
-                                        "outputType": {
-                                          "date": {
-                                            "nullability": "NULLABILITY_NULLABLE"
+                                      "selection": {
+                                        "directReference": {
+                                          "structField": {
+                                            "field": 10
                                           }
                                         },
-                                        "arguments": [
-                                          {
-                                            "value": {
-                                              "selection": {
-                                                "directReference": {
-                                                  "structField": {
-                                                    "field": 10
-                                                  }
-                                                },
-                                                "rootReference": {}
-                                              }
-                                            }
-                                          },
-                                          {
-                                            "value": {
-                                              "literal": {
-                                                "date": 10441
-                                              }
-                                            }
-                                          }
-                                        ]
+                                        "rootReference": {}
                                       }
                                     }
                                   },
                                   {
                                     "value": {
-                                      "scalarFunction": {
-                                        "functionReference": 2,
-                                        "outputType": {
-                                          "date": {
-                                            "nullability": "NULLABILITY_NULLABLE"
-                                          }
-                                        },
-                                        "arguments": [
-                                          {
-                                            "value": {
-                                              "selection": {
-                                                "directReference": {
-                                                  "structField": {
-                                                    "field": 10
-                                                  }
-                                                },
-                                                "rootReference": {}
-                                              }
-                                            }
-                                          }
-                                        ]
+                                      "literal": {
+                                        "date": 10441
                                       }
                                     }
                                   }
@@ -352,7 +294,7 @@
                           },
                           {
                             "scalarFunction": {
-                              "functionReference": 5,
+                              "functionReference": 3,
                               "outputType": {
                                 "decimal": {
                                   "scale": 4,
@@ -376,7 +318,7 @@
                                 {
                                   "value": {
                                     "scalarFunction": {
-                                      "functionReference": 4,
+                                      "functionReference": 2,
                                       "outputType": {
                                         "decimal": {
                                           "scale": 2,
@@ -465,7 +407,7 @@
                     "measures": [
                       {
                         "measure": {
-                          "functionReference": 6,
+                          "functionReference": 4,
                           "outputType": {
                             "decimal": {
                               "scale": 2,
@@ -491,7 +433,7 @@
                       },
                       {
                         "measure": {
-                          "functionReference": 6,
+                          "functionReference": 4,
                           "outputType": {
                             "decimal": {
                               "scale": 2,
@@ -517,7 +459,7 @@
                       },
                       {
                         "measure": {
-                          "functionReference": 6,
+                          "functionReference": 4,
                           "outputType": {
                             "decimal": {
                               "scale": 4,
@@ -543,7 +485,7 @@
                       },
                       {
                         "measure": {
-                          "functionReference": 6,
+                          "functionReference": 4,
                           "outputType": {
                             "decimal": {
                               "scale": 6,
@@ -555,7 +497,7 @@
                             {
                               "value": {
                                 "scalarFunction": {
-                                  "functionReference": 5,
+                                  "functionReference": 3,
                                   "outputType": {
                                     "decimal": {
                                       "scale": 6,
@@ -579,7 +521,7 @@
                                     {
                                       "value": {
                                         "scalarFunction": {
-                                          "functionReference": 7,
+                                          "functionReference": 5,
                                           "outputType": {
                                             "decimal": {
                                               "scale": 2,
@@ -624,7 +566,7 @@
                       },
                       {
                         "measure": {
-                          "functionReference": 8,
+                          "functionReference": 6,
                           "outputType": {
                             "fp64": {
                               "nullability": "NULLABILITY_NULLABLE"
@@ -648,7 +590,7 @@
                       },
                       {
                         "measure": {
-                          "functionReference": 8,
+                          "functionReference": 6,
                           "outputType": {
                             "fp64": {
                               "nullability": "NULLABILITY_NULLABLE"
@@ -672,7 +614,7 @@
                       },
                       {
                         "measure": {
-                          "functionReference": 8,
+                          "functionReference": 6,
                           "outputType": {
                             "fp64": {
                               "nullability": "NULLABILITY_NULLABLE"
@@ -696,7 +638,7 @@
                       },
                       {
                         "measure": {
-                          "functionReference": 9,
+                          "functionReference": 7,
                           "outputType": {
                             "i64": {
                               "nullability": "NULLABILITY_NULLABLE"

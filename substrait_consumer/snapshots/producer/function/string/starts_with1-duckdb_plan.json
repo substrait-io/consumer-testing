@@ -37,15 +37,8 @@
     },
     {
       "extensionFunction": {
-        "extensionUriReference": 1,
-        "functionAnchor": 4,
-        "name": "is_not_null:string"
-      }
-    },
-    {
-      "extensionFunction": {
         "extensionUriReference": 3,
-        "functionAnchor": 5,
+        "functionAnchor": 4,
         "name": "starts_with:string_string"
       }
     }
@@ -104,89 +97,9 @@
                           {
                             "value": {
                               "scalarFunction": {
-                                "functionReference": 3,
+                                "functionReference": 1,
                                 "outputType": {
                                   "bool": {
-                                    "nullability": "NULLABILITY_NULLABLE"
-                                  }
-                                },
-                                "arguments": [
-                                  {
-                                    "value": {
-                                      "scalarFunction": {
-                                        "functionReference": 1,
-                                        "outputType": {
-                                          "string": {
-                                            "nullability": "NULLABILITY_NULLABLE"
-                                          }
-                                        },
-                                        "arguments": [
-                                          {
-                                            "value": {
-                                              "selection": {
-                                                "directReference": {
-                                                  "structField": {
-                                                    "field": 1
-                                                  }
-                                                },
-                                                "rootReference": {}
-                                              }
-                                            }
-                                          },
-                                          {
-                                            "value": {
-                                              "literal": {
-                                                "string": "A"
-                                              }
-                                            }
-                                          }
-                                        ]
-                                      }
-                                    }
-                                  },
-                                  {
-                                    "value": {
-                                      "scalarFunction": {
-                                        "functionReference": 2,
-                                        "outputType": {
-                                          "string": {
-                                            "nullability": "NULLABILITY_NULLABLE"
-                                          }
-                                        },
-                                        "arguments": [
-                                          {
-                                            "value": {
-                                              "selection": {
-                                                "directReference": {
-                                                  "structField": {
-                                                    "field": 1
-                                                  }
-                                                },
-                                                "rootReference": {}
-                                              }
-                                            }
-                                          },
-                                          {
-                                            "value": {
-                                              "literal": {
-                                                "string": "B"
-                                              }
-                                            }
-                                          }
-                                        ]
-                                      }
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          },
-                          {
-                            "value": {
-                              "scalarFunction": {
-                                "functionReference": 4,
-                                "outputType": {
-                                  "string": {
                                     "nullability": "NULLABILITY_NULLABLE"
                                   }
                                 },
@@ -200,6 +113,46 @@
                                           }
                                         },
                                         "rootReference": {}
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "value": {
+                                      "literal": {
+                                        "string": "A"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "value": {
+                              "scalarFunction": {
+                                "functionReference": 2,
+                                "outputType": {
+                                  "bool": {
+                                    "nullability": "NULLABILITY_NULLABLE"
+                                  }
+                                },
+                                "arguments": [
+                                  {
+                                    "value": {
+                                      "selection": {
+                                        "directReference": {
+                                          "structField": {
+                                            "field": 1
+                                          }
+                                        },
+                                        "rootReference": {}
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "value": {
+                                      "literal": {
+                                        "string": "B"
                                       }
                                     }
                                   }
@@ -229,7 +182,7 @@
                 },
                 "condition": {
                   "scalarFunction": {
-                    "functionReference": 5,
+                    "functionReference": 4,
                     "outputType": {
                       "bool": {
                         "nullability": "NULLABILITY_NULLABLE"

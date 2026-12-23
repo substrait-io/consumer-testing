@@ -3,10 +3,6 @@
     {
       "extensionUriAnchor": 1,
       "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/"
-    },
-    {
-      "extensionUriAnchor": 2,
-      "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/functions_boolean.yaml"
     }
   ],
   "extensions": [
@@ -15,20 +11,6 @@
         "extensionUriReference": 1,
         "functionAnchor": 1,
         "name": "lte:i64_i64"
-      }
-    },
-    {
-      "extensionFunction": {
-        "extensionUriReference": 1,
-        "functionAnchor": 2,
-        "name": "is_not_null:i64"
-      }
-    },
-    {
-      "extensionFunction": {
-        "extensionUriReference": 2,
-        "functionAnchor": 3,
-        "name": "and:bool?"
       }
     }
   ],
@@ -84,7 +66,7 @@
                     },
                     "filter": {
                       "scalarFunction": {
-                        "functionReference": 3,
+                        "functionReference": 1,
                         "outputType": {
                           "bool": {
                             "nullability": "NULLABILITY_NULLABLE"
@@ -93,60 +75,20 @@
                         "arguments": [
                           {
                             "value": {
-                              "scalarFunction": {
-                                "functionReference": 1,
-                                "outputType": {
-                                  "i64": {
-                                    "nullability": "NULLABILITY_NULLABLE"
+                              "selection": {
+                                "directReference": {
+                                  "structField": {
+                                    "field": 2
                                   }
                                 },
-                                "arguments": [
-                                  {
-                                    "value": {
-                                      "selection": {
-                                        "directReference": {
-                                          "structField": {
-                                            "field": 2
-                                          }
-                                        },
-                                        "rootReference": {}
-                                      }
-                                    }
-                                  },
-                                  {
-                                    "value": {
-                                      "literal": {
-                                        "i64": "10"
-                                      }
-                                    }
-                                  }
-                                ]
+                                "rootReference": {}
                               }
                             }
                           },
                           {
                             "value": {
-                              "scalarFunction": {
-                                "functionReference": 2,
-                                "outputType": {
-                                  "i64": {
-                                    "nullability": "NULLABILITY_NULLABLE"
-                                  }
-                                },
-                                "arguments": [
-                                  {
-                                    "value": {
-                                      "selection": {
-                                        "directReference": {
-                                          "structField": {
-                                            "field": 2
-                                          }
-                                        },
-                                        "rootReference": {}
-                                      }
-                                    }
-                                  }
-                                ]
+                              "literal": {
+                                "i64": "10"
                               }
                             }
                           }

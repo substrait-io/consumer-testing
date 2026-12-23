@@ -30,13 +30,6 @@
         "functionAnchor": 3,
         "name": "and:bool?"
       }
-    },
-    {
-      "extensionFunction": {
-        "extensionUriReference": 1,
-        "functionAnchor": 4,
-        "name": "is_not_null:i64"
-      }
     }
   ],
   "relations": [
@@ -93,85 +86,9 @@
                           {
                             "value": {
                               "scalarFunction": {
-                                "functionReference": 3,
+                                "functionReference": 1,
                                 "outputType": {
                                   "bool": {
-                                    "nullability": "NULLABILITY_NULLABLE"
-                                  }
-                                },
-                                "arguments": [
-                                  {
-                                    "value": {
-                                      "scalarFunction": {
-                                        "functionReference": 1,
-                                        "outputType": {
-                                          "i64": {
-                                            "nullability": "NULLABILITY_NULLABLE"
-                                          }
-                                        },
-                                        "arguments": [
-                                          {
-                                            "value": {
-                                              "selection": {
-                                                "directReference": {
-                                                  "structField": {}
-                                                },
-                                                "rootReference": {}
-                                              }
-                                            }
-                                          },
-                                          {
-                                            "value": {
-                                              "literal": {
-                                                "i64": "1"
-                                              }
-                                            }
-                                          }
-                                        ]
-                                      }
-                                    }
-                                  },
-                                  {
-                                    "value": {
-                                      "scalarFunction": {
-                                        "functionReference": 2,
-                                        "outputType": {
-                                          "i64": {
-                                            "nullability": "NULLABILITY_NULLABLE"
-                                          }
-                                        },
-                                        "arguments": [
-                                          {
-                                            "value": {
-                                              "selection": {
-                                                "directReference": {
-                                                  "structField": {}
-                                                },
-                                                "rootReference": {}
-                                              }
-                                            }
-                                          },
-                                          {
-                                            "value": {
-                                              "literal": {
-                                                "i64": "5"
-                                              }
-                                            }
-                                          }
-                                        ]
-                                      }
-                                    }
-                                  }
-                                ]
-                              }
-                            }
-                          },
-                          {
-                            "value": {
-                              "scalarFunction": {
-                                "functionReference": 4,
-                                "outputType": {
-                                  "i64": {
                                     "nullability": "NULLABILITY_NULLABLE"
                                   }
                                 },
@@ -183,6 +100,44 @@
                                           "structField": {}
                                         },
                                         "rootReference": {}
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "value": {
+                                      "literal": {
+                                        "i64": "1"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          {
+                            "value": {
+                              "scalarFunction": {
+                                "functionReference": 2,
+                                "outputType": {
+                                  "bool": {
+                                    "nullability": "NULLABILITY_NULLABLE"
+                                  }
+                                },
+                                "arguments": [
+                                  {
+                                    "value": {
+                                      "selection": {
+                                        "directReference": {
+                                          "structField": {}
+                                        },
+                                        "rootReference": {}
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "value": {
+                                      "literal": {
+                                        "i64": "5"
                                       }
                                     }
                                   }

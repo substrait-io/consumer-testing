@@ -2,10 +2,14 @@
   "extensionUris": [
     {
       "extensionUriAnchor": 1,
-      "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/functions_arithmetic.yaml"
+      "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/"
     },
     {
       "extensionUriAnchor": 2,
+      "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/functions_arithmetic.yaml"
+    },
+    {
+      "extensionUriAnchor": 3,
       "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/functions_rounding.yaml"
     }
   ],
@@ -14,13 +18,20 @@
       "extensionFunction": {
         "extensionUriReference": 1,
         "functionAnchor": 1,
-        "name": "sin:fp64"
+        "name": "equal:i64_i64"
       }
     },
     {
       "extensionFunction": {
         "extensionUriReference": 2,
         "functionAnchor": 2,
+        "name": "sin:fp64"
+      }
+    },
+    {
+      "extensionFunction": {
+        "extensionUriReference": 3,
+        "functionAnchor": 3,
         "name": "round:fp64_i32"
       }
     }
@@ -31,74 +42,232 @@
         "input": {
           "project": {
             "input": {
-              "fetch": {
+              "project": {
                 "input": {
-                  "read": {
-                    "baseSchema": {
-                      "names": [
-                        "ps_partkey",
-                        "ps_suppkey",
-                        "ps_availqty",
-                        "ps_supplycost",
-                        "ps_comment"
-                      ],
-                      "struct": {
-                        "types": [
-                          {
-                            "i64": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "i64": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "i64": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "decimal": {
-                              "scale": 2,
-                              "precision": 15,
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "string": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
+                  "sort": {
+                    "input": {
+                      "project": {
+                        "input": {
+                          "join": {
+                            "left": {
+                              "read": {
+                                "baseSchema": {
+                                  "names": [
+                                    "ps_partkey",
+                                    "ps_suppkey",
+                                    "ps_availqty",
+                                    "ps_supplycost",
+                                    "ps_comment"
+                                  ],
+                                  "struct": {
+                                    "types": [
+                                      {
+                                        "i64": {
+                                          "nullability": "NULLABILITY_NULLABLE"
+                                        }
+                                      },
+                                      {
+                                        "i64": {
+                                          "nullability": "NULLABILITY_NULLABLE"
+                                        }
+                                      },
+                                      {
+                                        "i64": {
+                                          "nullability": "NULLABILITY_NULLABLE"
+                                        }
+                                      },
+                                      {
+                                        "decimal": {
+                                          "scale": 2,
+                                          "precision": 15,
+                                          "nullability": "NULLABILITY_NULLABLE"
+                                        }
+                                      },
+                                      {
+                                        "string": {
+                                          "nullability": "NULLABILITY_NULLABLE"
+                                        }
+                                      }
+                                    ],
+                                    "nullability": "NULLABILITY_REQUIRED"
+                                  }
+                                },
+                                "projection": {
+                                  "select": {
+                                    "structItems": [
+                                      {
+                                        "field": 3
+                                      },
+                                      {}
+                                    ]
+                                  },
+                                  "maintainSingularStruct": true
+                                },
+                                "namedTable": {
+                                  "names": [
+                                    "partsupp"
+                                  ]
+                                }
+                              }
+                            },
+                            "right": {
+                              "fetch": {
+                                "input": {
+                                  "read": {
+                                    "baseSchema": {
+                                      "names": [
+                                        "ps_partkey",
+                                        "ps_suppkey",
+                                        "ps_availqty",
+                                        "ps_supplycost",
+                                        "ps_comment"
+                                      ],
+                                      "struct": {
+                                        "types": [
+                                          {
+                                            "i64": {
+                                              "nullability": "NULLABILITY_NULLABLE"
+                                            }
+                                          },
+                                          {
+                                            "i64": {
+                                              "nullability": "NULLABILITY_NULLABLE"
+                                            }
+                                          },
+                                          {
+                                            "i64": {
+                                              "nullability": "NULLABILITY_NULLABLE"
+                                            }
+                                          },
+                                          {
+                                            "decimal": {
+                                              "scale": 2,
+                                              "precision": 15,
+                                              "nullability": "NULLABILITY_NULLABLE"
+                                            }
+                                          },
+                                          {
+                                            "string": {
+                                              "nullability": "NULLABILITY_NULLABLE"
+                                            }
+                                          }
+                                        ],
+                                        "nullability": "NULLABILITY_REQUIRED"
+                                      }
+                                    },
+                                    "projection": {
+                                      "select": {
+                                        "structItems": [
+                                          {}
+                                        ]
+                                      },
+                                      "maintainSingularStruct": true
+                                    },
+                                    "namedTable": {
+                                      "names": [
+                                        "partsupp"
+                                      ]
+                                    }
+                                  }
+                                },
+                                "offset": "0",
+                                "count": "10"
+                              }
+                            },
+                            "expression": {
+                              "scalarFunction": {
+                                "functionReference": 1,
+                                "outputType": {
+                                  "bool": {
+                                    "nullability": "NULLABILITY_NULLABLE"
+                                  }
+                                },
+                                "arguments": [
+                                  {
+                                    "value": {
+                                      "selection": {
+                                        "directReference": {
+                                          "structField": {
+                                            "field": 1
+                                          }
+                                        },
+                                        "rootReference": {}
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "value": {
+                                      "selection": {
+                                        "directReference": {
+                                          "structField": {
+                                            "field": 2
+                                          }
+                                        },
+                                        "rootReference": {}
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "type": "JOIN_TYPE_LEFT_SEMI"
                           }
-                        ],
-                        "nullability": "NULLABILITY_REQUIRED"
-                      }
-                    },
-                    "projection": {
-                      "select": {
-                        "structItems": [
+                        },
+                        "expressions": [
                           {
-                            "field": 3
+                            "selection": {
+                              "directReference": {
+                                "structField": {}
+                              },
+                              "rootReference": {}
+                            }
+                          },
+                          {
+                            "selection": {
+                              "directReference": {
+                                "structField": {
+                                  "field": 1
+                                }
+                              },
+                              "rootReference": {}
+                            }
                           }
                         ]
-                      },
-                      "maintainSingularStruct": true
+                      }
                     },
-                    "namedTable": {
-                      "names": [
-                        "partsupp"
-                      ]
-                    }
+                    "sorts": [
+                      {
+                        "expr": {
+                          "selection": {
+                            "directReference": {
+                              "structField": {
+                                "field": 1
+                              }
+                            },
+                            "rootReference": {}
+                          }
+                        },
+                        "direction": "SORT_DIRECTION_ASC_NULLS_LAST"
+                      }
+                    ]
                   }
                 },
-                "count": "10"
+                "expressions": [
+                  {
+                    "selection": {
+                      "directReference": {
+                        "structField": {}
+                      },
+                      "rootReference": {}
+                    }
+                  }
+                ]
               }
             },
             "expressions": [
               {
                 "scalarFunction": {
-                  "functionReference": 2,
+                  "functionReference": 3,
                   "outputType": {
                     "fp64": {
                       "nullability": "NULLABILITY_NULLABLE"
@@ -108,7 +277,7 @@
                     {
                       "value": {
                         "scalarFunction": {
-                          "functionReference": 1,
+                          "functionReference": 2,
                           "outputType": {
                             "fp64": {
                               "nullability": "NULLABILITY_NULLABLE"

@@ -2,6 +2,10 @@
   "extensionUris": [
     {
       "extensionUriAnchor": 1,
+      "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/"
+    },
+    {
+      "extensionUriAnchor": 2,
       "uri": "https://github.com/substrait-io/substrait/blob/main/extensions/functions_arithmetic.yaml"
     }
   ],
@@ -10,6 +14,13 @@
       "extensionFunction": {
         "extensionUriReference": 1,
         "functionAnchor": 1,
+        "name": "equal:i64_i64"
+      }
+    },
+    {
+      "extensionFunction": {
+        "extensionUriReference": 2,
+        "functionAnchor": 2,
         "name": "sign:i64"
       }
     }
@@ -20,58 +31,208 @@
         "input": {
           "project": {
             "input": {
-              "fetch": {
+              "project": {
                 "input": {
-                  "read": {
-                    "baseSchema": {
-                      "names": [
-                        "a",
-                        "b",
-                        "c",
-                        "d"
-                      ],
-                      "struct": {
-                        "types": [
+                  "sort": {
+                    "input": {
+                      "project": {
+                        "input": {
+                          "join": {
+                            "left": {
+                              "read": {
+                                "baseSchema": {
+                                  "names": [
+                                    "a",
+                                    "b",
+                                    "c",
+                                    "d"
+                                  ],
+                                  "struct": {
+                                    "types": [
+                                      {
+                                        "i64": {
+                                          "nullability": "NULLABILITY_NULLABLE"
+                                        }
+                                      },
+                                      {
+                                        "i64": {
+                                          "nullability": "NULLABILITY_NULLABLE"
+                                        }
+                                      },
+                                      {
+                                        "bool": {
+                                          "nullability": "NULLABILITY_NULLABLE"
+                                        }
+                                      },
+                                      {
+                                        "bool": {
+                                          "nullability": "NULLABILITY_NULLABLE"
+                                        }
+                                      }
+                                    ],
+                                    "nullability": "NULLABILITY_REQUIRED"
+                                  }
+                                },
+                                "projection": {
+                                  "select": {
+                                    "structItems": [
+                                      {},
+                                      {}
+                                    ]
+                                  },
+                                  "maintainSingularStruct": true
+                                },
+                                "namedTable": {
+                                  "names": [
+                                    "t"
+                                  ]
+                                }
+                              }
+                            },
+                            "right": {
+                              "fetch": {
+                                "input": {
+                                  "read": {
+                                    "baseSchema": {
+                                      "names": [
+                                        "a",
+                                        "b",
+                                        "c",
+                                        "d"
+                                      ],
+                                      "struct": {
+                                        "types": [
+                                          {
+                                            "i64": {
+                                              "nullability": "NULLABILITY_NULLABLE"
+                                            }
+                                          },
+                                          {
+                                            "i64": {
+                                              "nullability": "NULLABILITY_NULLABLE"
+                                            }
+                                          },
+                                          {
+                                            "bool": {
+                                              "nullability": "NULLABILITY_NULLABLE"
+                                            }
+                                          },
+                                          {
+                                            "bool": {
+                                              "nullability": "NULLABILITY_NULLABLE"
+                                            }
+                                          }
+                                        ],
+                                        "nullability": "NULLABILITY_REQUIRED"
+                                      }
+                                    },
+                                    "projection": {
+                                      "select": {
+                                        "structItems": [
+                                          {}
+                                        ]
+                                      },
+                                      "maintainSingularStruct": true
+                                    },
+                                    "namedTable": {
+                                      "names": [
+                                        "t"
+                                      ]
+                                    }
+                                  }
+                                },
+                                "offset": "0",
+                                "count": "10"
+                              }
+                            },
+                            "expression": {
+                              "scalarFunction": {
+                                "functionReference": 1,
+                                "outputType": {
+                                  "bool": {
+                                    "nullability": "NULLABILITY_NULLABLE"
+                                  }
+                                },
+                                "arguments": [
+                                  {
+                                    "value": {
+                                      "selection": {
+                                        "directReference": {
+                                          "structField": {
+                                            "field": 1
+                                          }
+                                        },
+                                        "rootReference": {}
+                                      }
+                                    }
+                                  },
+                                  {
+                                    "value": {
+                                      "selection": {
+                                        "directReference": {
+                                          "structField": {
+                                            "field": 2
+                                          }
+                                        },
+                                        "rootReference": {}
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            "type": "JOIN_TYPE_LEFT_SEMI"
+                          }
+                        },
+                        "expressions": [
                           {
-                            "i64": {
-                              "nullability": "NULLABILITY_NULLABLE"
+                            "selection": {
+                              "directReference": {
+                                "structField": {}
+                              },
+                              "rootReference": {}
                             }
                           },
                           {
-                            "i64": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "bool": {
-                              "nullability": "NULLABILITY_NULLABLE"
-                            }
-                          },
-                          {
-                            "bool": {
-                              "nullability": "NULLABILITY_NULLABLE"
+                            "selection": {
+                              "directReference": {
+                                "structField": {
+                                  "field": 1
+                                }
+                              },
+                              "rootReference": {}
                             }
                           }
-                        ],
-                        "nullability": "NULLABILITY_REQUIRED"
+                        ]
                       }
                     },
-                    "projection": {
-                      "select": {
-                        "structItems": [
-                          {}
-                        ]
-                      },
-                      "maintainSingularStruct": true
-                    },
-                    "namedTable": {
-                      "names": [
-                        "t"
-                      ]
-                    }
+                    "sorts": [
+                      {
+                        "expr": {
+                          "selection": {
+                            "directReference": {
+                              "structField": {
+                                "field": 1
+                              }
+                            },
+                            "rootReference": {}
+                          }
+                        },
+                        "direction": "SORT_DIRECTION_ASC_NULLS_LAST"
+                      }
+                    ]
                   }
                 },
-                "count": "10"
+                "expressions": [
+                  {
+                    "selection": {
+                      "directReference": {
+                        "structField": {}
+                      },
+                      "rootReference": {}
+                    }
+                  }
+                ]
               }
             },
             "expressions": [
@@ -85,7 +246,7 @@
               },
               {
                 "scalarFunction": {
-                  "functionReference": 1,
+                  "functionReference": 2,
                   "outputType": {
                     "i8": {
                       "nullability": "NULLABILITY_NULLABLE"

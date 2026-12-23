@@ -318,16 +318,6 @@
                       },
                       "rootReference": {}
                     }
-                  },
-                  {
-                    "selection": {
-                      "directReference": {
-                        "structField": {
-                          "field": 2
-                        }
-                      },
-                      "rootReference": {}
-                    }
                   }
                 ]
               }

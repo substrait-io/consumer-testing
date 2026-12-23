@@ -234,7 +234,7 @@
                         ]
                       }
                     },
-                    "type": "JOIN_TYPE_SEMI"
+                    "type": "JOIN_TYPE_LEFT_SEMI"
                   }
                 },
                 "expressions": [

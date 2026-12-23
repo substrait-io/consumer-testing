@@ -247,16 +247,6 @@
                     "selection": {
                       "directReference": {
                         "structField": {
-                          "field": 2
-                        }
-                      },
-                      "rootReference": {}
-                    }
-                  },
-                  {
-                    "selection": {
-                      "directReference": {
-                        "structField": {
                           "field": 3
                         }
                       },
@@ -289,7 +279,7 @@
                 "selection": {
                   "directReference": {
                     "structField": {
-                      "field": 3
+                      "field": 2
                     }
                   },
                   "rootReference": {}
