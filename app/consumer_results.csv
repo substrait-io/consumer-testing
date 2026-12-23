@@ -68,13 +68,13 @@ datetime.gte,False,False,True,False,False,True,False,False,False,True,False,True
 datetime.lt,False,False,True,False,False,True,False,False,False,True,False,True
 datetime.lte,False,False,True,False,False,True,False,False,False,True,False,True
 datetime.subtract,False,False,False,False,False,True,False,False,False,False,False,False
-logarithmic.ln,False,True,True,False,True,True,False,False,False,False,False,False
-logarithmic.log10,False,True,True,False,True,True,False,False,False,False,False,False
-logarithmic.log2,False,True,True,False,True,True,False,False,False,False,False,False
+logarithmic.ln,False,True,True,False,True,True,False,True,True,False,False,False
+logarithmic.log10,False,True,True,False,True,True,False,True,True,False,False,False
+logarithmic.log2,False,True,True,False,True,True,False,True,True,False,False,False
 logarithmic.logb,False,False,False,False,False,False,False,False,False,False,False,False
 rounding.ceil,False,True,True,False,True,True,False,False,False,True,False,True
 rounding.floor,False,True,True,False,True,True,False,False,False,True,False,True
-rounding.round,False,False,True,False,False,True,False,False,False,False,False,True
+rounding.round,False,False,True,False,False,True,False,False,True,False,False,True
 string.bit_length,False,True,True,False,True,True,False,False,False,False,False,False
 string.char_length,False,True,False,False,True,True,False,True,True,False,False,False
 string.concat,False,True,True,False,True,True,False,False,False,False,False,False

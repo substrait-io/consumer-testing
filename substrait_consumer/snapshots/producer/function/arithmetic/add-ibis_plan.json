@@ -83,6 +83,7 @@
                     }
                   }
                 },
+                "offset": "0",
                 "count": "10"
               }
             },
@@ -151,7 +152,7 @@
     }
   ],
   "version": {
-    "minorNumber": 56,
+    "minorNumber": 74,
     "producer": "ibis-substrait"
   }
 }
