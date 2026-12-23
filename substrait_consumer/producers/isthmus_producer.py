@@ -92,6 +92,7 @@ class IsthmusProducer(SQLProducer):
             config.override_diagnostic_level(2001, "info", "info")  # warning
             config.override_diagnostic_level(3005, "info", "info")  # warning
             config.override_diagnostic_level(1, "info", "info")  # warning
+            config.override_diagnostic_level(7, "info", "info")  # newer spec version
             sv.check_plan_valid(json_plan, config)
         return json_plan
 
