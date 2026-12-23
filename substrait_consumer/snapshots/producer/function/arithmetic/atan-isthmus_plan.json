@@ -183,5 +183,9 @@
       },
       "names": ["ATAN_TAX"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

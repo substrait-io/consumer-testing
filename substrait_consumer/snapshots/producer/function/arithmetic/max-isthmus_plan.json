@@ -110,5 +110,9 @@
       },
       "names": ["MAX_SUPPLYCOST"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

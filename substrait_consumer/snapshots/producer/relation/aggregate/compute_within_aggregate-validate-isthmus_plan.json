@@ -6,12 +6,13 @@
   "extensions": [{
     "extensionFunction": {
       "extensionUriReference": 1,
+      "functionAnchor": 1,
       "name": "multiply:dec_dec"
     }
   }, {
     "extensionFunction": {
       "extensionUriReference": 1,
-      "functionAnchor": 1,
+      "functionAnchor": 2,
       "name": "avg:dec"
     }
   }],
@@ -88,10 +89,11 @@
               },
               "expressions": [{
                 "scalarFunction": {
+                  "functionReference": 1,
                   "outputType": {
                     "decimal": {
                       "scale": 2,
-                      "precision": 19,
+                      "precision": 25,
                       "nullability": "NULLABILITY_REQUIRED"
                     }
                   },
@@ -134,12 +136,12 @@
           }],
           "measures": [{
             "measure": {
-              "functionReference": 1,
+              "functionReference": 2,
               "phase": "AGGREGATION_PHASE_INITIAL_TO_RESULT",
               "outputType": {
                 "decimal": {
                   "scale": 2,
-                  "precision": 19,
+                  "precision": 25,
                   "nullability": "NULLABILITY_NULLABLE"
                 }
               },
@@ -162,5 +164,9 @@
       },
       "names": ["EXPR$0"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

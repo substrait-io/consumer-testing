@@ -111,10 +111,15 @@
               }]
             }
           },
+          "offset": "0",
           "count": "10"
         }
       },
       "names": ["PS_SUPPLYCOST", "PS_AVAILQTY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

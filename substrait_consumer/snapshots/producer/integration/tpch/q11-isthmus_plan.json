@@ -897,5 +897,9 @@
       },
       "names": ["PS_PARTKEY", "value"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

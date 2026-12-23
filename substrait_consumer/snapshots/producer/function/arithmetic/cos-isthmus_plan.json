@@ -133,5 +133,9 @@
       },
       "names": ["COS_SUPPLY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

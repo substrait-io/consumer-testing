@@ -1369,5 +1369,9 @@
       },
       "names": ["CNTRYCODE", "NUMCUST", "TOTACCTBAL"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

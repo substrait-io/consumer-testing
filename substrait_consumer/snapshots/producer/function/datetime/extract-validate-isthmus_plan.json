@@ -6,6 +6,7 @@
   "extensions": [{
     "extensionFunction": {
       "extensionUriReference": 1,
+      "functionAnchor": 1,
       "name": "extract:req_date"
     }
   }],
@@ -126,6 +127,7 @@
                 }
               }, {
                 "scalarFunction": {
+                  "functionReference": 1,
                   "outputType": {
                     "i64": {
                       "nullability": "NULLABILITY_REQUIRED"
@@ -150,10 +152,15 @@
               }]
             }
           },
+          "offset": "0",
           "count": "10"
         }
       },
       "names": ["L_SHIPDATE", "EXPR$1"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }

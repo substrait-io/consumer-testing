@@ -170,5 +170,9 @@
       },
       "names": ["A", "B"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 74,
+    "producer": "isthmus"
+  }
 }
