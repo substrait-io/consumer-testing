@@ -1,19 +1,15 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_arithmetic_decimal.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "multiply:dec_dec"
+      "name": "multiply:dec_dec",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 2,
-      "name": "avg:dec"
+      "name": "avg:dec",
+      "extensionUrnReference": 1
     }
   }],
   "relations": [{
@@ -93,7 +89,7 @@
                   "outputType": {
                     "decimal": {
                       "scale": 2,
-                      "precision": 25,
+                      "precision": 26,
                       "nullability": "NULLABILITY_REQUIRED"
                     }
                   },
@@ -114,8 +110,7 @@
                       "cast": {
                         "type": {
                           "decimal": {
-                            "scale": 2,
-                            "precision": 15,
+                            "precision": 10,
                             "nullability": "NULLABILITY_REQUIRED"
                           }
                         },
@@ -127,6 +122,10 @@
                         "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
                       }
                     }
+                  }],
+                  "options": [{
+                    "name": "overflow",
+                    "preference": ["SILENT"]
                   }]
                 }
               }]
@@ -141,7 +140,7 @@
               "outputType": {
                 "decimal": {
                   "scale": 2,
-                  "precision": 25,
+                  "precision": 38,
                   "nullability": "NULLABILITY_NULLABLE"
                 }
               },
@@ -164,5 +163,16 @@
       },
       "names": ["EXPR$0"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_arithmetic_decimal"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

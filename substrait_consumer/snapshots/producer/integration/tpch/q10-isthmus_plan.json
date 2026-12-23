@@ -1,58 +1,45 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_boolean.yaml"
-  }, {
-    "extensionUriAnchor": 4,
-    "uri": "/functions_arithmetic_decimal.yaml"
-  }, {
-    "extensionUriAnchor": 3,
-    "uri": "/functions_datetime.yaml"
-  }, {
-    "extensionUriAnchor": 2,
-    "uri": "/functions_comparison.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "and:bool"
+      "name": "and:bool",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 2,
-      "name": "equal:any_any"
+      "name": "equal:any_any",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 3,
-      "name": "gte:date_date"
+      "name": "gte:date_date",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 4,
-      "name": "lt:date_date"
+      "name": "lt:date_date",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 4,
       "functionAnchor": 5,
-      "name": "multiply:dec_dec"
+      "name": "multiply:dec_dec",
+      "extensionUrnReference": 4
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 4,
       "functionAnchor": 6,
-      "name": "subtract:dec_dec"
+      "name": "subtract:dec_dec",
+      "extensionUrnReference": 4
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 4,
       "functionAnchor": 7,
-      "name": "sum:dec"
+      "name": "sum:dec",
+      "extensionUrnReference": 4
     }
   }],
   "relations": [{
@@ -656,7 +643,7 @@
                               "outputType": {
                                 "decimal": {
                                   "scale": 4,
-                                  "precision": 31,
+                                  "precision": 32,
                                   "nullability": "NULLABILITY_REQUIRED"
                                 }
                               },
@@ -688,8 +675,7 @@
                                         "cast": {
                                           "type": {
                                             "decimal": {
-                                              "scale": 2,
-                                              "precision": 15,
+                                              "precision": 10,
                                               "nullability": "NULLABILITY_REQUIRED"
                                             }
                                           },
@@ -713,85 +699,24 @@
                                           }
                                         }
                                       }
+                                    }],
+                                    "options": [{
+                                      "name": "overflow",
+                                      "preference": ["SILENT"]
                                     }]
                                   }
                                 }
+                              }],
+                              "options": [{
+                                "name": "overflow",
+                                "preference": ["SILENT"]
                               }]
                             }
                           }]
                         }
                       },
                       "groupings": [{
-                        "groupingExpressions": [{
-                          "selection": {
-                            "directReference": {
-                              "structField": {
-                              }
-                            },
-                            "rootReference": {
-                            }
-                          }
-                        }, {
-                          "selection": {
-                            "directReference": {
-                              "structField": {
-                                "field": 1
-                              }
-                            },
-                            "rootReference": {
-                            }
-                          }
-                        }, {
-                          "selection": {
-                            "directReference": {
-                              "structField": {
-                                "field": 2
-                              }
-                            },
-                            "rootReference": {
-                            }
-                          }
-                        }, {
-                          "selection": {
-                            "directReference": {
-                              "structField": {
-                                "field": 3
-                              }
-                            },
-                            "rootReference": {
-                            }
-                          }
-                        }, {
-                          "selection": {
-                            "directReference": {
-                              "structField": {
-                                "field": 4
-                              }
-                            },
-                            "rootReference": {
-                            }
-                          }
-                        }, {
-                          "selection": {
-                            "directReference": {
-                              "structField": {
-                                "field": 5
-                              }
-                            },
-                            "rootReference": {
-                            }
-                          }
-                        }, {
-                          "selection": {
-                            "directReference": {
-                              "structField": {
-                                "field": 6
-                              }
-                            },
-                            "rootReference": {
-                            }
-                          }
-                        }]
+                        "expressionReferences": [0, 1, 2, 3, 4, 5, 6]
                       }],
                       "measures": [{
                         "measure": {
@@ -800,7 +725,7 @@
                           "outputType": {
                             "decimal": {
                               "scale": 4,
-                              "precision": 31,
+                              "precision": 38,
                               "nullability": "NULLABILITY_NULLABLE"
                             }
                           },
@@ -818,6 +743,76 @@
                               }
                             }
                           }]
+                        }
+                      }],
+                      "groupingExpressions": [{
+                        "selection": {
+                          "directReference": {
+                            "structField": {
+                            }
+                          },
+                          "rootReference": {
+                          }
+                        }
+                      }, {
+                        "selection": {
+                          "directReference": {
+                            "structField": {
+                              "field": 1
+                            }
+                          },
+                          "rootReference": {
+                          }
+                        }
+                      }, {
+                        "selection": {
+                          "directReference": {
+                            "structField": {
+                              "field": 2
+                            }
+                          },
+                          "rootReference": {
+                          }
+                        }
+                      }, {
+                        "selection": {
+                          "directReference": {
+                            "structField": {
+                              "field": 3
+                            }
+                          },
+                          "rootReference": {
+                          }
+                        }
+                      }, {
+                        "selection": {
+                          "directReference": {
+                            "structField": {
+                              "field": 4
+                            }
+                          },
+                          "rootReference": {
+                          }
+                        }
+                      }, {
+                        "selection": {
+                          "directReference": {
+                            "structField": {
+                              "field": 5
+                            }
+                          },
+                          "rootReference": {
+                          }
+                        }
+                      }, {
+                        "selection": {
+                          "directReference": {
+                            "structField": {
+                              "field": 6
+                            }
+                          },
+                          "rootReference": {
+                          }
                         }
                       }]
                     }
@@ -920,11 +915,34 @@
               }]
             }
           },
-          "offset": "0",
-          "count": "20"
+          "countExpr": {
+            "literal": {
+              "i32": 20
+            }
+          }
         }
       },
       "names": ["C_CUSTKEY", "C_NAME", "REVENUE", "C_ACCTBAL", "N_NAME", "C_ADDRESS", "C_PHONE", "C_COMMENT"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 4,
+    "urn": "extension:io.substrait:functions_arithmetic_decimal"
+  }, {
+    "extensionUrnAnchor": 2,
+    "urn": "extension:io.substrait:functions_comparison"
+  }, {
+    "extensionUrnAnchor": 3,
+    "urn": "extension:io.substrait:functions_datetime"
+  }, {
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_boolean"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

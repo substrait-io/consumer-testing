@@ -1,1 +1,1 @@
-{'schema': True, 'data': True}
+<class 'RuntimeError'>

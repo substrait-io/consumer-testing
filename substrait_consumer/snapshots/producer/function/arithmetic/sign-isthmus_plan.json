@@ -1,13 +1,9 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_arithmetic.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "sign:i32"
+      "name": "sign:i32",
+      "extensionUrnReference": 1
     }
   }],
   "relations": [{
@@ -92,11 +88,25 @@
               }]
             }
           },
-          "offset": "0",
-          "count": "10"
+          "countExpr": {
+            "literal": {
+              "i32": 10
+            }
+          }
         }
       },
       "names": ["A", "SIGN_A"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_arithmetic"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

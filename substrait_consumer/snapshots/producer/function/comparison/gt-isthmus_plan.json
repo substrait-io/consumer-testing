@@ -1,13 +1,9 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_comparison.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "gt:any_any"
+      "name": "gt:any_any",
+      "extensionUrnReference": 1
     }
   }],
   "relations": [{
@@ -132,5 +128,16 @@
       },
       "names": ["PS_AVAILQTY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_comparison"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

@@ -1,13 +1,9 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_string.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "substring:str_i32_i32"
+      "name": "substring:str_i32_i32",
+      "extensionUrnReference": 1
     }
   }],
   "relations": [{
@@ -95,6 +91,10 @@
                     "i32": 3
                   }
                 }
+              }],
+              "options": [{
+                "name": "negative_start",
+                "preference": ["LEFT_OF_BEGINNING"]
               }]
             }
           }]
@@ -102,5 +102,16 @@
       },
       "names": ["N_NAME", "SUBSTR_NAME"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_string"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

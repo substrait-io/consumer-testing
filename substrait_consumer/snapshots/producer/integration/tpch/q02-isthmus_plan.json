@@ -1,40 +1,27 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_boolean.yaml"
-  }, {
-    "extensionUriAnchor": 3,
-    "uri": "/functions_string.yaml"
-  }, {
-    "extensionUriAnchor": 4,
-    "uri": "/functions_arithmetic_decimal.yaml"
-  }, {
-    "extensionUriAnchor": 2,
-    "uri": "/functions_comparison.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "and:bool"
+      "name": "and:bool",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 2,
-      "name": "equal:any_any"
+      "name": "equal:any_any",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 3,
-      "name": "like:str_str"
+      "name": "like:str_str",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 4,
       "functionAnchor": 4,
-      "name": "min:dec"
+      "name": "min:dec",
+      "extensionUrnReference": 4
     }
   }],
   "relations": [{
@@ -68,7 +55,8 @@
                         "cross": {
                           "common": {
                             "direct": {
-                            }
+                            },
+                            "relAnchor": 1
                           },
                           "left": {
                             "cross": {
@@ -450,6 +438,10 @@
                                       "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
                                     }
                                   }
+                                }],
+                                "options": [{
+                                  "name": "case_sensitivity",
+                                  "preference": ["CASE_SENSITIVE"]
                                 }]
                               }
                             }
@@ -800,7 +792,7 @@
                                                                       }
                                                                     },
                                                                     "outerReference": {
-                                                                      "stepsOut": 1
+                                                                      "relReference": 1
                                                                     }
                                                                   }
                                                                 }
@@ -1151,11 +1143,34 @@
               }]
             }
           },
-          "offset": "0",
-          "count": "100"
+          "countExpr": {
+            "literal": {
+              "i32": 100
+            }
+          }
         }
       },
       "names": ["S_ACCTBAL", "S_NAME", "N_NAME", "P_PARTKEY", "P_MFGR", "S_ADDRESS", "S_PHONE", "S_COMMENT"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 4,
+    "urn": "extension:io.substrait:functions_arithmetic_decimal"
+  }, {
+    "extensionUrnAnchor": 2,
+    "urn": "extension:io.substrait:functions_comparison"
+  }, {
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_boolean"
+  }, {
+    "extensionUrnAnchor": 3,
+    "urn": "extension:io.substrait:functions_string"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

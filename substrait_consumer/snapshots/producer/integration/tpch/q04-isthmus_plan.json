@@ -1,46 +1,33 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 4,
-    "uri": "/functions_aggregate_generic.yaml"
-  }, {
-    "extensionUriAnchor": 1,
-    "uri": "/functions_boolean.yaml"
-  }, {
-    "extensionUriAnchor": 2,
-    "uri": "/functions_datetime.yaml"
-  }, {
-    "extensionUriAnchor": 3,
-    "uri": "/functions_comparison.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "and:bool"
+      "name": "and:bool",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 2,
-      "name": "gte:date_date"
+      "name": "gte:date_date",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 3,
-      "name": "lt:date_date"
+      "name": "lt:date_date",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 4,
-      "name": "equal:any_any"
+      "name": "equal:any_any",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 4,
       "functionAnchor": 5,
-      "name": "count:"
+      "name": "count:",
+      "extensionUrnReference": 4
     }
   }],
   "relations": [{
@@ -74,7 +61,8 @@
                         "read": {
                           "common": {
                             "direct": {
-                            }
+                            },
+                            "relAnchor": 1
                           },
                           "baseSchema": {
                             "names": ["O_ORDERKEY", "O_CUSTKEY", "O_ORDERSTATUS", "O_TOTALPRICE", "O_ORDERDATE", "O_ORDERPRIORITY", "O_CLERK", "O_SHIPPRIORITY", "O_COMMENT"],
@@ -351,7 +339,7 @@
                                                         }
                                                       },
                                                       "outerReference": {
-                                                        "stepsOut": 1
+                                                        "relReference": 1
                                                       }
                                                     }
                                                   }
@@ -421,16 +409,7 @@
                 }
               },
               "groupings": [{
-                "groupingExpressions": [{
-                  "selection": {
-                    "directReference": {
-                      "structField": {
-                      }
-                    },
-                    "rootReference": {
-                    }
-                  }
-                }]
+                "expressionReferences": [0]
               }],
               "measures": [{
                 "measure": {
@@ -442,6 +421,16 @@
                     }
                   },
                   "invocation": "AGGREGATION_INVOCATION_ALL"
+                }
+              }],
+              "groupingExpressions": [{
+                "selection": {
+                  "directReference": {
+                    "structField": {
+                    }
+                  },
+                  "rootReference": {
+                  }
                 }
               }]
             }
@@ -463,5 +452,25 @@
       },
       "names": ["O_ORDERPRIORITY", "ORDER_COUNT"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 3,
+    "urn": "extension:io.substrait:functions_comparison"
+  }, {
+    "extensionUrnAnchor": 2,
+    "urn": "extension:io.substrait:functions_datetime"
+  }, {
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_boolean"
+  }, {
+    "extensionUrnAnchor": 4,
+    "urn": "extension:io.substrait:functions_aggregate_generic"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

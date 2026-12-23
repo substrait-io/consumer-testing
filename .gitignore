@@ -130,3 +130,7 @@ dmypy.json
 
 # PyCharm
 .idea/
+
+# Generated Isthmus runtime and TPC-H data
+jars/
+substrait_consumer/data/

@@ -1,73 +1,57 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_boolean.yaml"
-  }, {
-    "extensionUriAnchor": 4,
-    "uri": "/functions_string.yaml"
-  }, {
-    "extensionUriAnchor": 5,
-    "uri": "/functions_arithmetic_decimal.yaml"
-  }, {
-    "extensionUriAnchor": 3,
-    "uri": "/functions_datetime.yaml"
-  }, {
-    "extensionUriAnchor": 2,
-    "uri": "/functions_comparison.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "and:bool"
+      "name": "and:bool",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 2,
-      "name": "equal:any_any"
+      "name": "equal:any_any",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 3,
-      "name": "gte:date_date"
+      "name": "gte:date_date",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 4,
-      "name": "lt:date_date"
+      "name": "lt:date_date",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 4,
       "functionAnchor": 5,
-      "name": "like:str_str"
+      "name": "like:str_str",
+      "extensionUrnReference": 4
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 5,
       "functionAnchor": 6,
-      "name": "multiply:dec_dec"
+      "name": "multiply:dec_dec",
+      "extensionUrnReference": 5
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 5,
       "functionAnchor": 7,
-      "name": "subtract:dec_dec"
+      "name": "subtract:dec_dec",
+      "extensionUrnReference": 5
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 5,
       "functionAnchor": 8,
-      "name": "sum:dec"
+      "name": "sum:dec",
+      "extensionUrnReference": 5
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 5,
       "functionAnchor": 9,
-      "name": "divide:dec_dec"
+      "name": "divide:dec_dec",
+      "extensionUrnReference": 5
     }
   }],
   "relations": [{
@@ -410,6 +394,10 @@
                                   "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
                                 }
                               }
+                            }],
+                            "options": [{
+                              "name": "case_sensitivity",
+                              "preference": ["CASE_SENSITIVE"]
                             }]
                           }
                         },
@@ -419,7 +407,7 @@
                             "outputType": {
                               "decimal": {
                                 "scale": 4,
-                                "precision": 31,
+                                "precision": 32,
                                 "nullability": "NULLABILITY_REQUIRED"
                               }
                             },
@@ -451,8 +439,7 @@
                                       "cast": {
                                         "type": {
                                           "decimal": {
-                                            "scale": 2,
-                                            "precision": 15,
+                                            "precision": 10,
                                             "nullability": "NULLABILITY_REQUIRED"
                                           }
                                         },
@@ -476,9 +463,17 @@
                                         }
                                       }
                                     }
+                                  }],
+                                  "options": [{
+                                    "name": "overflow",
+                                    "preference": ["SILENT"]
                                   }]
                                 }
                               }
+                            }],
+                            "options": [{
+                              "name": "overflow",
+                              "preference": ["SILENT"]
                             }]
                           }
                         }
@@ -487,7 +482,7 @@
                         "literal": {
                           "decimal": {
                             "value": "AAAAAAAAAAAAAAAAAAAAAA==",
-                            "precision": 31,
+                            "precision": 32,
                             "scale": 4
                           }
                         }
@@ -499,7 +494,7 @@
                       "outputType": {
                         "decimal": {
                           "scale": 4,
-                          "precision": 31,
+                          "precision": 32,
                           "nullability": "NULLABILITY_REQUIRED"
                         }
                       },
@@ -531,8 +526,7 @@
                                 "cast": {
                                   "type": {
                                     "decimal": {
-                                      "scale": 2,
-                                      "precision": 15,
+                                      "precision": 10,
                                       "nullability": "NULLABILITY_REQUIRED"
                                     }
                                   },
@@ -556,9 +550,17 @@
                                   }
                                 }
                               }
+                            }],
+                            "options": [{
+                              "name": "overflow",
+                              "preference": ["SILENT"]
                             }]
                           }
                         }
+                      }],
+                      "options": [{
+                        "name": "overflow",
+                        "preference": ["SILENT"]
                       }]
                     }
                   }]
@@ -573,7 +575,7 @@
                   "outputType": {
                     "decimal": {
                       "scale": 4,
-                      "precision": 31,
+                      "precision": 38,
                       "nullability": "NULLABILITY_NULLABLE"
                     }
                   },
@@ -598,7 +600,7 @@
                   "outputType": {
                     "decimal": {
                       "scale": 4,
-                      "precision": 31,
+                      "precision": 38,
                       "nullability": "NULLABILITY_NULLABLE"
                     }
                   },
@@ -637,7 +639,7 @@
                     "outputType": {
                       "decimal": {
                         "scale": 6,
-                        "precision": 36,
+                        "precision": 38,
                         "nullability": "NULLABILITY_NULLABLE"
                       }
                     },
@@ -662,6 +664,10 @@
                           }
                         }
                       }
+                    }],
+                    "options": [{
+                      "name": "overflow",
+                      "preference": ["SILENT"]
                     }]
                   }
                 }
@@ -677,6 +683,10 @@
                     }
                   }
                 }
+              }],
+              "options": [{
+                "name": "overflow",
+                "preference": ["SILENT"]
               }]
             }
           }]
@@ -684,5 +694,28 @@
       },
       "names": ["PROMO_REVENUE"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 5,
+    "urn": "extension:io.substrait:functions_arithmetic_decimal"
+  }, {
+    "extensionUrnAnchor": 2,
+    "urn": "extension:io.substrait:functions_comparison"
+  }, {
+    "extensionUrnAnchor": 3,
+    "urn": "extension:io.substrait:functions_datetime"
+  }, {
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_boolean"
+  }, {
+    "extensionUrnAnchor": 4,
+    "urn": "extension:io.substrait:functions_string"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

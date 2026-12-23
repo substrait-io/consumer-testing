@@ -1,13 +1,9 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_string.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "like:str_str"
+      "name": "like:str_str",
+      "extensionUrnReference": 1
     }
   }],
   "relations": [{
@@ -95,6 +91,10 @@
                         "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
                       }
                     }
+                  }],
+                  "options": [{
+                    "name": "case_sensitivity",
+                    "preference": ["CASE_SENSITIVE"]
                   }]
                 }
               }
@@ -115,5 +115,16 @@
       },
       "names": ["N_NAME"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_string"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

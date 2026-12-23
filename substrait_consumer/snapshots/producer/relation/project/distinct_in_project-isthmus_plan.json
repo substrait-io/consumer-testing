@@ -118,20 +118,28 @@
             }
           },
           "groupings": [{
-            "groupingExpressions": [{
-              "selection": {
-                "directReference": {
-                  "structField": {
-                  }
-                },
-                "rootReference": {
+            "expressionReferences": [0]
+          }],
+          "groupingExpressions": [{
+            "selection": {
+              "directReference": {
+                "structField": {
                 }
+              },
+              "rootReference": {
               }
-            }]
+            }
           }]
         }
       },
       "names": ["L_LINESTATUS"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

@@ -88,11 +88,21 @@
               }]
             }
           },
-          "offset": "0",
-          "count": "10"
+          "countExpr": {
+            "literal": {
+              "i32": 10
+            }
+          }
         }
       },
       "names": ["PS_SUPPLYCOST"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

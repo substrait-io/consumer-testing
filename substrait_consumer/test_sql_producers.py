@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import duckdb
@@ -80,3 +81,23 @@ def test_sql_producer_valid(
         producer,
         validate=True,
     )
+
+
+@pytest.mark.produce_substrait_snapshot
+def test_isthmus_producer_version_and_extension_urns(db_con, producer):
+    if producer.name() != "isthmus":
+        pytest.skip("Requires the Isthmus producer")
+
+    producer.setup(db_con, {}, {})
+    plan = json.loads(producer.produce_substrait("SELECT a + 1 AS next_a FROM t"))
+
+    assert plan["version"] == {"minorNumber": 110, "producer": "isthmus"}
+    assert "extensionUris" not in plan
+    urns = {
+        extension["extensionUrnAnchor"]: extension["urn"]
+        for extension in plan["extensionUrns"]
+    }
+    assert "extension:io.substrait:functions_arithmetic" in urns.values()
+    for extension in plan["extensions"]:
+        function = extension["extensionFunction"]
+        assert function["extensionUrnReference"] in urns

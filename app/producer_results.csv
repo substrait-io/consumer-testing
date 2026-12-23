@@ -54,7 +54,7 @@ comparison.gte,True,True,True,True
 comparison.is_finite,False,True,False,False
 comparison.is_infinite,False,True,False,False
 comparison.is_nan,True,True,False,False
-comparison.is_not_distinct_from,True,True,False,False
+comparison.is_not_distinct_from,True,True,False,True
 comparison.is_not_null,False,True,False,True
 comparison.is_null,False,True,False,True
 comparison.lt,True,True,True,True
@@ -77,7 +77,7 @@ rounding.floor,True,True,False,True
 rounding.round,True,True,False,True
 string.bit_length,True,True,False,False
 string.char_length,True,True,True,False
-string.concat,True,True,False,False
+string.concat,True,True,False,True
 string.concat_ws,True,True,False,False
 string.contains,True,True,True,False
 string.ends_with,False,True,True,False

@@ -25,6 +25,8 @@ if not os.path.isfile(jvm_path):
 
 jpype.addClassPath(ISTHMUS_JARS)
 
-ArrayListClass = jpype.JClass("java.util.ArrayList")
-ListClass = jpype.JClass("java.util.List")
 SqlToSubstraitClass = jpype.JClass("io.substrait.isthmus.SqlToSubstrait")
+SubstraitCreateStatementParserClass = jpype.JClass(
+    "io.substrait.isthmus.sql.SubstraitCreateStatementParser"
+)
+PlanProtoConverterClass = jpype.JClass("io.substrait.plan.PlanProtoConverter")

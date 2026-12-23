@@ -108,7 +108,18 @@ class TestAdhocExpression:
                     f"Plan already produced using the producer: {adhoc_producer.name()}"
                 )
 
-        actual_result = consumer.run_substrait_query(substrait_plan)
+        try:
+            actual_result = consumer.run_substrait_query(substrait_plan)
+        except RuntimeError as error:
+            if (
+                adhoc_producer.name() == "isthmus"
+                and consumer.name() == "duckdb"
+                and "executionBehavior: Cannot find field" in str(error)
+            ):
+                pytest.xfail(
+                    "The pinned DuckDB consumer cannot parse Isthmus executionBehavior metadata"
+                )
+            raise
         duckdb_producer = DuckDBProducer()
         duckdb_producer.setup(db_con, local_files, named_tables)
         expected_result = duckdb_producer.run_sql_query(sql_query)

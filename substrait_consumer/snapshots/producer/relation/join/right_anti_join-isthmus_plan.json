@@ -1,22 +1,15 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_boolean.yaml"
-  }, {
-    "extensionUriAnchor": 2,
-    "uri": "/functions_comparison.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "not:bool"
+      "name": "not:bool",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 2,
-      "name": "equal:any_any"
+      "name": "equal:any_any",
+      "extensionUrnReference": 2
     }
   }],
   "relations": [{
@@ -38,7 +31,8 @@
                 "read": {
                   "common": {
                     "direct": {
-                    }
+                    },
+                    "relAnchor": 1
                   },
                   "baseSchema": {
                     "names": ["O_ORDERKEY", "O_CUSTKEY", "O_ORDERSTATUS", "O_TOTALPRICE", "O_ORDERDATE", "O_ORDERPRIORITY", "O_CLERK", "O_SHIPPRIORITY", "O_COMMENT"],
@@ -226,7 +220,7 @@
                                           }
                                         },
                                         "outerReference": {
-                                          "stepsOut": 1
+                                          "relReference": 1
                                         }
                                       }
                                     }
@@ -267,5 +261,19 @@
       },
       "names": ["O_ORDERKEY", "O_CUSTKEY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 2,
+    "urn": "extension:io.substrait:functions_comparison"
+  }, {
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_boolean"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

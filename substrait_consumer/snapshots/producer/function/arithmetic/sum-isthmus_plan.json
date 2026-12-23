@@ -1,13 +1,9 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_arithmetic_decimal.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "sum:dec"
+      "name": "sum:dec",
+      "extensionUrnReference": 1
     }
   }],
   "relations": [{
@@ -87,7 +83,7 @@
               "outputType": {
                 "decimal": {
                   "scale": 2,
-                  "precision": 15,
+                  "precision": 38,
                   "nullability": "NULLABILITY_NULLABLE"
                 }
               },
@@ -110,5 +106,16 @@
       },
       "names": ["SUM_SUPPLYCOST"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_arithmetic_decimal"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

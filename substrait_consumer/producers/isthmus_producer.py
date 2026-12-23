@@ -51,9 +51,9 @@ class IsthmusProducer(SQLProducer):
         Returns:
             Substrait query plan in json format.
         """
-        schema_list = self._get_schema(self.table_names)
+        catalog = self._get_catalog(self.table_names)
         substrait_plan_str = self._produce_isthmus_substrait(
-            sql_query, schema_list, validate
+            sql_query, catalog, validate
         )
 
         return substrait_plan_str
@@ -63,15 +63,15 @@ class IsthmusProducer(SQLProducer):
         return sql_query.replace("'t'", "t")
 
     @staticmethod
-    def _produce_isthmus_substrait(sql_string, schema_list, validate=False):
+    def _produce_isthmus_substrait(sql_string, catalog, validate=False):
         """
         Produce the substrait plan using Isthmus.
 
         Parameters:
             sql_string:
                 SQL query.
-            schema_list:
-                List of schemas.
+            catalog:
+                Calcite catalog containing the input table definitions.
             validate:
                 Validate the Substrait plan.
 
@@ -84,7 +84,9 @@ class IsthmusProducer(SQLProducer):
 
         sql_to_substrait = java.SqlToSubstraitClass()
         java_sql_string = jpype.java.lang.String(sql_string)
-        plan = sql_to_substrait.execute(java_sql_string, schema_list)
+        plan = java.PlanProtoConverterClass().toProto(
+            sql_to_substrait.convert(java_sql_string, catalog)
+        )
         json_plan = json_formatter.printer().print_(plan)
         if validate:
             config = sv.Config()
@@ -96,31 +98,30 @@ class IsthmusProducer(SQLProducer):
         return json_plan
 
     @staticmethod
-    def _get_schema(local_files):
+    def _get_catalog(local_files):
         """
-        Create the list of schemas based on the given file names.  If there are no files
-        give, a custom schema for the data is used.
+        Create a Calcite catalog from the TPC-H and custom table definitions.
 
         Parameters:
             local_files: List of file names.
 
         Returns:
-            List of all schemas as a java list.
+            Calcite catalog for SQL name and type resolution.
         """
         from . import isthmus_java as java
 
-        arr = java.ArrayListClass()
+        statements = []
         if local_files:
-            text_schema_file = open(TPCH_SCHEMA_FILE)
-            schema_string = text_schema_file.read().replace("\n", " ").split(";")[:-1]
+            schema_string = (
+                TPCH_SCHEMA_FILE.read_text().replace("\n", " ").split(";")[:-1]
+            )
             for create_table in schema_string:
                 if "small" not in local_files[0]:
                     create_table = create_table.replace("_small", "")
-                java_obj = jpype.JObject @ jpype.JString(create_table)
-                arr.add(java_obj)
-        java_obj = jpype.JObject @ jpype.JString(
-            "CREATE TABLE T(a integer, b integer, c boolean, d boolean)"
+                statements.append(create_table)
+        statements.append("CREATE TABLE T(a integer, b integer, c boolean, d boolean)")
+        return (
+            java.SubstraitCreateStatementParserClass.processCreateStatementsToCatalog(
+                jpype.JArray(jpype.JString)(statements)
+            )
         )
-        arr.add(java_obj)
-
-        return java.ListClass @ arr

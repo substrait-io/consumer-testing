@@ -73,6 +73,20 @@ cd consumer-testing
 ./build-and-copy-isthmus-shadow-jar.sh
 ```
 
+Use JDK 17 to build Isthmus. The script uses the Gradle wrapper from the pinned
+`substrait-java` submodule and copies the CLI distribution's runtime JARs into
+`jars/`. Rebuild after updating the submodule; the script replaces the previous
+runtime JARs so that different Isthmus versions are not mixed on the classpath.
+
+The pinned Isthmus version produces Substrait 0.110.0 plans using extension URNs.
+The pinned Python bindings (`substrait==0.23.0`) reject fields such as
+`extensionUrnReference` before the validator can check these plans. The explicit
+Isthmus validation tests therefore record `google.protobuf.json_format.ParseError`
+outcomes and do not produce validated-plan snapshots. Producer snapshots and the
+version/URN regression test exercise plan generation separately from validation.
+The support matrix records how the pinned consumers handle the new plans; an
+upgrade of those consumers or the Python bindings is a separate dependency update.
+
 *This shell script may not work on Windows environments.*
 
 ```bash

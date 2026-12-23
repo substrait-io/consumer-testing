@@ -1,13 +1,9 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_comparison.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "equal:any_any"
+      "name": "equal:any_any",
+      "extensionUrnReference": 1
     }
   }],
   "relations": [{
@@ -29,7 +25,8 @@
                 "read": {
                   "common": {
                     "direct": {
-                    }
+                    },
+                    "relAnchor": 1
                   },
                   "baseSchema": {
                     "names": ["O_ORDERKEY", "O_CUSTKEY", "O_ORDERSTATUS", "O_TOTALPRICE", "O_ORDERDATE", "O_ORDERPRIORITY", "O_CLERK", "O_SHIPPRIORITY", "O_COMMENT"],
@@ -171,7 +168,7 @@
                                     }
                                   },
                                   "outerReference": {
-                                    "stepsOut": 1
+                                    "relReference": 1
                                   }
                                 }
                               }
@@ -209,5 +206,16 @@
       },
       "names": ["O_ORDERKEY", "O_CUSTKEY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_comparison"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

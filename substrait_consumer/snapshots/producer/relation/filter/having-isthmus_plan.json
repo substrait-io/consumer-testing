@@ -1,22 +1,15 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_aggregate_generic.yaml"
-  }, {
-    "extensionUriAnchor": 2,
-    "uri": "/functions_comparison.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "count:"
+      "name": "count:",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 2,
-      "name": "gt:any_any"
+      "name": "gt:any_any",
+      "extensionUrnReference": 2
     }
   }],
   "relations": [{
@@ -150,16 +143,7 @@
                     }
                   },
                   "groupings": [{
-                    "groupingExpressions": [{
-                      "selection": {
-                        "directReference": {
-                          "structField": {
-                          }
-                        },
-                        "rootReference": {
-                        }
-                      }
-                    }]
+                    "expressionReferences": [0]
                   }],
                   "measures": [{
                     "measure": {
@@ -171,6 +155,16 @@
                         }
                       },
                       "invocation": "AGGREGATION_INVOCATION_ALL"
+                    }
+                  }],
+                  "groupingExpressions": [{
+                    "selection": {
+                      "directReference": {
+                        "structField": {
+                        }
+                      },
+                      "rootReference": {
+                      }
                     }
                   }]
                 }
@@ -223,5 +217,19 @@
       },
       "names": ["L_QUANTITY", "EXPR$1"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 2,
+    "urn": "extension:io.substrait:functions_comparison"
+  }, {
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_aggregate_generic"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

@@ -1,1 +1,1 @@
-<java class 'java.lang.IllegalArgumentException'>
+<class 'google.protobuf.json_format.ParseError'>

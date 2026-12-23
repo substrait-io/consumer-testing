@@ -38,19 +38,10 @@ jobs:
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v4
       if: ${{ matrix.target == 'produce' }}
-      with:
-        gradle-version: 8.8
 
     - name: Build Isthmus
-      working-directory: ./substrait-java/isthmus
       if: ${{ matrix.target == 'produce' }}
-      run: ../gradlew shadowJar
-
-    - name: Copy Isthmus JARs
-      if: ${{ matrix.target == 'produce' }}
-      run: |-
-        mkdir ./jars
-        cp substrait-java/isthmus/build/libs/*all.jar ./jars
+      run: ./build-and-copy-isthmus-shadow-jar.sh
 
     - name: Run functions tests
       run: |-

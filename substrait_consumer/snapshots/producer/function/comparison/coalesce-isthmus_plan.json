@@ -26,33 +26,32 @@
                 }
               },
               "virtualTable": {
-                "values": [{
+                "expressions": [{
                   "fields": [{
-                    "i32": 0
+                    "literal": {
+                      "i32": 0
+                    }
                   }]
                 }]
               }
             }
           },
           "expressions": [{
-            "cast": {
-              "type": {
-                "fixedChar": {
-                  "length": 11,
-                  "nullability": "NULLABILITY_NULLABLE"
-                }
-              },
-              "input": {
-                "literal": {
-                  "fixedChar": "test_string"
-                }
-              },
-              "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
+            "literal": {
+              "fixedChar": "test_string",
+              "nullable": true
             }
           }]
         }
       },
       "names": ["EXPR$0"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

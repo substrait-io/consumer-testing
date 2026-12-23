@@ -1,43 +1,33 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_boolean.yaml"
-  }, {
-    "extensionUriAnchor": 3,
-    "uri": "/functions_arithmetic_decimal.yaml"
-  }, {
-    "extensionUriAnchor": 2,
-    "uri": "/functions_comparison.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "and:bool"
+      "name": "and:bool",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 2,
-      "name": "equal:any_any"
+      "name": "equal:any_any",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 3,
-      "name": "multiply:dec_dec"
+      "name": "multiply:dec_dec",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 4,
-      "name": "sum:dec"
+      "name": "sum:dec",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 5,
-      "name": "gt:any_any"
+      "name": "gt:any_any",
+      "extensionUrnReference": 2
     }
   }],
   "relations": [{
@@ -341,7 +331,7 @@
                           "outputType": {
                             "decimal": {
                               "scale": 2,
-                              "precision": 34,
+                              "precision": 35,
                               "nullability": "NULLABILITY_REQUIRED"
                             }
                           },
@@ -362,8 +352,7 @@
                               "cast": {
                                 "type": {
                                   "decimal": {
-                                    "scale": 2,
-                                    "precision": 21,
+                                    "precision": 19,
                                     "nullability": "NULLABILITY_REQUIRED"
                                   }
                                 },
@@ -381,22 +370,17 @@
                                 "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
                               }
                             }
+                          }],
+                          "options": [{
+                            "name": "overflow",
+                            "preference": ["SILENT"]
                           }]
                         }
                       }]
                     }
                   },
                   "groupings": [{
-                    "groupingExpressions": [{
-                      "selection": {
-                        "directReference": {
-                          "structField": {
-                          }
-                        },
-                        "rootReference": {
-                        }
-                      }
-                    }]
+                    "expressionReferences": [0]
                   }],
                   "measures": [{
                     "measure": {
@@ -405,7 +389,7 @@
                       "outputType": {
                         "decimal": {
                           "scale": 2,
-                          "precision": 34,
+                          "precision": 38,
                           "nullability": "NULLABILITY_NULLABLE"
                         }
                       },
@@ -424,6 +408,16 @@
                         }
                       }]
                     }
+                  }],
+                  "groupingExpressions": [{
+                    "selection": {
+                      "directReference": {
+                        "structField": {
+                        }
+                      },
+                      "rootReference": {
+                      }
+                    }
                   }]
                 }
               },
@@ -437,26 +431,14 @@
                   },
                   "arguments": [{
                     "value": {
-                      "cast": {
-                        "type": {
-                          "decimal": {
-                            "scale": 6,
-                            "precision": 38,
-                            "nullability": "NULLABILITY_NULLABLE"
+                      "selection": {
+                        "directReference": {
+                          "structField": {
+                            "field": 1
                           }
                         },
-                        "input": {
-                          "selection": {
-                            "directReference": {
-                              "structField": {
-                                "field": 1
-                              }
-                            },
-                            "rootReference": {
-                            }
-                          }
-                        },
-                        "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
+                        "rootReference": {
+                        }
                       }
                     }
                   }, {
@@ -464,7 +446,7 @@
                       "cast": {
                         "type": {
                           "decimal": {
-                            "scale": 6,
+                            "scale": 2,
                             "precision": 38,
                             "nullability": "NULLABILITY_NULLABLE"
                           }
@@ -757,7 +739,7 @@
                                               "outputType": {
                                                 "decimal": {
                                                   "scale": 2,
-                                                  "precision": 34,
+                                                  "precision": 35,
                                                   "nullability": "NULLABILITY_REQUIRED"
                                                 }
                                               },
@@ -778,8 +760,7 @@
                                                   "cast": {
                                                     "type": {
                                                       "decimal": {
-                                                        "scale": 2,
-                                                        "precision": 21,
+                                                        "precision": 19,
                                                         "nullability": "NULLABILITY_REQUIRED"
                                                       }
                                                     },
@@ -797,6 +778,10 @@
                                                     "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
                                                   }
                                                 }
+                                              }],
+                                              "options": [{
+                                                "name": "overflow",
+                                                "preference": ["SILENT"]
                                               }]
                                             }
                                           }]
@@ -811,7 +796,7 @@
                                           "outputType": {
                                             "decimal": {
                                               "scale": 2,
-                                              "precision": 34,
+                                              "precision": 38,
                                               "nullability": "NULLABILITY_NULLABLE"
                                             }
                                           },
@@ -837,7 +822,7 @@
                                       "functionReference": 3,
                                       "outputType": {
                                         "decimal": {
-                                          "scale": 12,
+                                          "scale": 6,
                                           "precision": 38,
                                           "nullability": "NULLABILITY_NULLABLE"
                                         }
@@ -863,6 +848,10 @@
                                             }
                                           }
                                         }
+                                      }],
+                                      "options": [{
+                                        "name": "overflow",
+                                        "preference": ["SILENT"]
                                       }]
                                     }
                                   }]
@@ -897,5 +886,22 @@
       },
       "names": ["PS_PARTKEY", "value"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 3,
+    "urn": "extension:io.substrait:functions_arithmetic_decimal"
+  }, {
+    "extensionUrnAnchor": 2,
+    "urn": "extension:io.substrait:functions_comparison"
+  }, {
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_boolean"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

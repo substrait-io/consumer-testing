@@ -1,73 +1,57 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 5,
-    "uri": "/functions_aggregate_generic.yaml"
-  }, {
-    "extensionUriAnchor": 1,
-    "uri": "/functions_boolean.yaml"
-  }, {
-    "extensionUriAnchor": 3,
-    "uri": "/functions_string.yaml"
-  }, {
-    "extensionUriAnchor": 4,
-    "uri": "/functions_arithmetic_decimal.yaml"
-  }, {
-    "extensionUriAnchor": 2,
-    "uri": "/functions_comparison.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "and:bool"
+      "name": "and:bool",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 2,
-      "name": "or:bool"
+      "name": "or:bool",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 3,
-      "name": "equal:any_any"
+      "name": "equal:any_any",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 4,
-      "name": "substring:str_i32_i32"
+      "name": "substring:str_i32_i32",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 5,
-      "name": "gt:any_any"
+      "name": "gt:any_any",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 4,
       "functionAnchor": 6,
-      "name": "avg:dec"
+      "name": "avg:dec",
+      "extensionUrnReference": 4
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 7,
-      "name": "not:bool"
+      "name": "not:bool",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 5,
       "functionAnchor": 8,
-      "name": "count:"
+      "name": "count:",
+      "extensionUrnReference": 5
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 4,
       "functionAnchor": 9,
-      "name": "sum:dec"
+      "name": "sum:dec",
+      "extensionUrnReference": 4
     }
   }],
   "relations": [{
@@ -101,7 +85,8 @@
                         "read": {
                           "common": {
                             "direct": {
-                            }
+                            },
+                            "relAnchor": 1
                           },
                           "baseSchema": {
                             "names": ["C_CUSTKEY", "C_NAME", "C_ADDRESS", "C_NATIONKEY", "C_PHONE", "C_ACCTBAL", "C_MKTSEGMENT", "C_COMMENT"],
@@ -208,6 +193,10 @@
                                                   "i32": 2
                                                 }
                                               }
+                                            }],
+                                            "options": [{
+                                              "name": "negative_start",
+                                              "preference": ["LEFT_OF_BEGINNING"]
                                             }]
                                           }
                                         }
@@ -262,6 +251,10 @@
                                                   "i32": 2
                                                 }
                                               }
+                                            }],
+                                            "options": [{
+                                              "name": "negative_start",
+                                              "preference": ["LEFT_OF_BEGINNING"]
                                             }]
                                           }
                                         }
@@ -316,6 +309,10 @@
                                                   "i32": 2
                                                 }
                                               }
+                                            }],
+                                            "options": [{
+                                              "name": "negative_start",
+                                              "preference": ["LEFT_OF_BEGINNING"]
                                             }]
                                           }
                                         }
@@ -370,6 +367,10 @@
                                                   "i32": 2
                                                 }
                                               }
+                                            }],
+                                            "options": [{
+                                              "name": "negative_start",
+                                              "preference": ["LEFT_OF_BEGINNING"]
                                             }]
                                           }
                                         }
@@ -424,6 +425,10 @@
                                                   "i32": 2
                                                 }
                                               }
+                                            }],
+                                            "options": [{
+                                              "name": "negative_start",
+                                              "preference": ["LEFT_OF_BEGINNING"]
                                             }]
                                           }
                                         }
@@ -478,6 +483,10 @@
                                                   "i32": 2
                                                 }
                                               }
+                                            }],
+                                            "options": [{
+                                              "name": "negative_start",
+                                              "preference": ["LEFT_OF_BEGINNING"]
                                             }]
                                           }
                                         }
@@ -532,6 +541,10 @@
                                                   "i32": 2
                                                 }
                                               }
+                                            }],
+                                            "options": [{
+                                              "name": "negative_start",
+                                              "preference": ["LEFT_OF_BEGINNING"]
                                             }]
                                           }
                                         }
@@ -558,14 +571,26 @@
                                 },
                                 "arguments": [{
                                   "value": {
-                                    "selection": {
-                                      "directReference": {
-                                        "structField": {
-                                          "field": 5
+                                    "cast": {
+                                      "type": {
+                                        "decimal": {
+                                          "scale": 2,
+                                          "precision": 38,
+                                          "nullability": "NULLABILITY_REQUIRED"
                                         }
                                       },
-                                      "rootReference": {
-                                      }
+                                      "input": {
+                                        "selection": {
+                                          "directReference": {
+                                            "structField": {
+                                              "field": 5
+                                            }
+                                          },
+                                          "rootReference": {
+                                          }
+                                        }
+                                      },
+                                      "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
                                     }
                                   }
                                 }, {
@@ -736,6 +761,10 @@
                                                                                 "i32": 2
                                                                               }
                                                                             }
+                                                                          }],
+                                                                          "options": [{
+                                                                            "name": "negative_start",
+                                                                            "preference": ["LEFT_OF_BEGINNING"]
                                                                           }]
                                                                         }
                                                                       }
@@ -790,6 +819,10 @@
                                                                                 "i32": 2
                                                                               }
                                                                             }
+                                                                          }],
+                                                                          "options": [{
+                                                                            "name": "negative_start",
+                                                                            "preference": ["LEFT_OF_BEGINNING"]
                                                                           }]
                                                                         }
                                                                       }
@@ -844,6 +877,10 @@
                                                                                 "i32": 2
                                                                               }
                                                                             }
+                                                                          }],
+                                                                          "options": [{
+                                                                            "name": "negative_start",
+                                                                            "preference": ["LEFT_OF_BEGINNING"]
                                                                           }]
                                                                         }
                                                                       }
@@ -898,6 +935,10 @@
                                                                                 "i32": 2
                                                                               }
                                                                             }
+                                                                          }],
+                                                                          "options": [{
+                                                                            "name": "negative_start",
+                                                                            "preference": ["LEFT_OF_BEGINNING"]
                                                                           }]
                                                                         }
                                                                       }
@@ -952,6 +993,10 @@
                                                                                 "i32": 2
                                                                               }
                                                                             }
+                                                                          }],
+                                                                          "options": [{
+                                                                            "name": "negative_start",
+                                                                            "preference": ["LEFT_OF_BEGINNING"]
                                                                           }]
                                                                         }
                                                                       }
@@ -1006,6 +1051,10 @@
                                                                                 "i32": 2
                                                                               }
                                                                             }
+                                                                          }],
+                                                                          "options": [{
+                                                                            "name": "negative_start",
+                                                                            "preference": ["LEFT_OF_BEGINNING"]
                                                                           }]
                                                                         }
                                                                       }
@@ -1060,6 +1109,10 @@
                                                                                 "i32": 2
                                                                               }
                                                                             }
+                                                                          }],
+                                                                          "options": [{
+                                                                            "name": "negative_start",
+                                                                            "preference": ["LEFT_OF_BEGINNING"]
                                                                           }]
                                                                         }
                                                                       }
@@ -1102,7 +1155,7 @@
                                                 "outputType": {
                                                   "decimal": {
                                                     "scale": 2,
-                                                    "precision": 15,
+                                                    "precision": 38,
                                                     "nullability": "NULLABILITY_NULLABLE"
                                                   }
                                                 },
@@ -1233,7 +1286,7 @@
                                                         }
                                                       },
                                                       "outerReference": {
-                                                        "stepsOut": 1
+                                                        "relReference": 1
                                                       }
                                                     }
                                                   }
@@ -1285,6 +1338,10 @@
                             "i32": 2
                           }
                         }
+                      }],
+                      "options": [{
+                        "name": "negative_start",
+                        "preference": ["LEFT_OF_BEGINNING"]
                       }]
                     }
                   }, {
@@ -1301,16 +1358,7 @@
                 }
               },
               "groupings": [{
-                "groupingExpressions": [{
-                  "selection": {
-                    "directReference": {
-                      "structField": {
-                      }
-                    },
-                    "rootReference": {
-                    }
-                  }
-                }]
+                "expressionReferences": [0]
               }],
               "measures": [{
                 "measure": {
@@ -1330,7 +1378,7 @@
                   "outputType": {
                     "decimal": {
                       "scale": 2,
-                      "precision": 15,
+                      "precision": 38,
                       "nullability": "NULLABILITY_NULLABLE"
                     }
                   },
@@ -1348,6 +1396,16 @@
                       }
                     }
                   }]
+                }
+              }],
+              "groupingExpressions": [{
+                "selection": {
+                  "directReference": {
+                    "structField": {
+                    }
+                  },
+                  "rootReference": {
+                  }
                 }
               }]
             }
@@ -1369,5 +1427,28 @@
       },
       "names": ["CNTRYCODE", "NUMCUST", "TOTACCTBAL"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 4,
+    "urn": "extension:io.substrait:functions_arithmetic_decimal"
+  }, {
+    "extensionUrnAnchor": 2,
+    "urn": "extension:io.substrait:functions_comparison"
+  }, {
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_boolean"
+  }, {
+    "extensionUrnAnchor": 5,
+    "urn": "extension:io.substrait:functions_aggregate_generic"
+  }, {
+    "extensionUrnAnchor": 3,
+    "urn": "extension:io.substrait:functions_string"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

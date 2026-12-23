@@ -1,67 +1,51 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_boolean.yaml"
-  }, {
-    "extensionUriAnchor": 2,
-    "uri": "/functions_string.yaml"
-  }, {
-    "extensionUriAnchor": 5,
-    "uri": "/functions_arithmetic_decimal.yaml"
-  }, {
-    "extensionUriAnchor": 4,
-    "uri": "/functions_datetime.yaml"
-  }, {
-    "extensionUriAnchor": 3,
-    "uri": "/functions_comparison.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "and:bool"
+      "name": "and:bool",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 2,
-      "name": "like:str_str"
+      "name": "like:str_str",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 3,
-      "name": "gt:any_any"
+      "name": "gt:any_any",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 4,
-      "name": "equal:any_any"
+      "name": "equal:any_any",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 4,
       "functionAnchor": 5,
-      "name": "gte:date_date"
+      "name": "gte:date_date",
+      "extensionUrnReference": 4
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 4,
       "functionAnchor": 6,
-      "name": "lt:date_date"
+      "name": "lt:date_date",
+      "extensionUrnReference": 4
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 5,
       "functionAnchor": 7,
-      "name": "sum:dec"
+      "name": "sum:dec",
+      "extensionUrnReference": 5
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 5,
       "functionAnchor": 8,
-      "name": "multiply:dec_dec"
+      "name": "multiply:dec_dec",
+      "extensionUrnReference": 5
     }
   }],
   "relations": [{
@@ -214,7 +198,8 @@
                                         "read": {
                                           "common": {
                                             "direct": {
-                                            }
+                                            },
+                                            "relAnchor": 1
                                           },
                                           "baseSchema": {
                                             "names": ["PS_PARTKEY", "PS_SUPPKEY", "PS_AVAILQTY", "PS_SUPPLYCOST", "PS_COMMENT"],
@@ -377,6 +362,10 @@
                                                                     "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
                                                                   }
                                                                 }
+                                                              }],
+                                                              "options": [{
+                                                                "name": "case_sensitivity",
+                                                                "preference": ["CASE_SENSITIVE"]
                                                               }]
                                                             }
                                                           }
@@ -412,7 +401,7 @@
                                                       "type": {
                                                         "decimal": {
                                                           "scale": 3,
-                                                          "precision": 22,
+                                                          "precision": 38,
                                                           "nullability": "NULLABILITY_REQUIRED"
                                                         }
                                                       },
@@ -432,363 +421,318 @@
                                                   }
                                                 }, {
                                                   "value": {
-                                                    "cast": {
-                                                      "type": {
-                                                        "decimal": {
-                                                          "scale": 3,
-                                                          "precision": 22,
-                                                          "nullability": "NULLABILITY_NULLABLE"
-                                                        }
-                                                      },
-                                                      "input": {
-                                                        "subquery": {
-                                                          "scalar": {
+                                                    "subquery": {
+                                                      "scalar": {
+                                                        "input": {
+                                                          "project": {
+                                                            "common": {
+                                                              "emit": {
+                                                                "outputMapping": [1]
+                                                              }
+                                                            },
                                                             "input": {
-                                                              "project": {
+                                                              "aggregate": {
                                                                 "common": {
-                                                                  "emit": {
-                                                                    "outputMapping": [1]
+                                                                  "direct": {
                                                                   }
                                                                 },
                                                                 "input": {
-                                                                  "aggregate": {
+                                                                  "project": {
                                                                     "common": {
-                                                                      "direct": {
+                                                                      "emit": {
+                                                                        "outputMapping": [16]
                                                                       }
                                                                     },
                                                                     "input": {
-                                                                      "project": {
+                                                                      "filter": {
                                                                         "common": {
-                                                                          "emit": {
-                                                                            "outputMapping": [16]
+                                                                          "direct": {
                                                                           }
                                                                         },
                                                                         "input": {
-                                                                          "filter": {
+                                                                          "read": {
                                                                             "common": {
                                                                               "direct": {
                                                                               }
                                                                             },
-                                                                            "input": {
-                                                                              "read": {
-                                                                                "common": {
-                                                                                  "direct": {
-                                                                                  }
-                                                                                },
-                                                                                "baseSchema": {
-                                                                                  "names": ["L_ORDERKEY", "L_PARTKEY", "L_SUPPKEY", "L_LINENUMBER", "L_QUANTITY", "L_EXTENDEDPRICE", "L_DISCOUNT", "L_TAX", "L_RETURNFLAG", "L_LINESTATUS", "L_SHIPDATE", "L_COMMITDATE", "L_RECEIPTDATE", "L_SHIPINSTRUCT", "L_SHIPMODE", "L_COMMENT"],
-                                                                                  "struct": {
-                                                                                    "types": [{
-                                                                                      "i64": {
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "i64": {
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "i64": {
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "i64": {
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "decimal": {
-                                                                                        "scale": 2,
-                                                                                        "precision": 15,
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "decimal": {
-                                                                                        "scale": 2,
-                                                                                        "precision": 15,
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "decimal": {
-                                                                                        "scale": 2,
-                                                                                        "precision": 15,
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "decimal": {
-                                                                                        "scale": 2,
-                                                                                        "precision": 15,
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "string": {
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "string": {
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "date": {
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "date": {
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "date": {
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "string": {
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "string": {
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }, {
-                                                                                      "string": {
-                                                                                        "nullability": "NULLABILITY_REQUIRED"
-                                                                                      }
-                                                                                    }],
+                                                                            "baseSchema": {
+                                                                              "names": ["L_ORDERKEY", "L_PARTKEY", "L_SUPPKEY", "L_LINENUMBER", "L_QUANTITY", "L_EXTENDEDPRICE", "L_DISCOUNT", "L_TAX", "L_RETURNFLAG", "L_LINESTATUS", "L_SHIPDATE", "L_COMMITDATE", "L_RECEIPTDATE", "L_SHIPINSTRUCT", "L_SHIPMODE", "L_COMMENT"],
+                                                                              "struct": {
+                                                                                "types": [{
+                                                                                  "i64": {
                                                                                     "nullability": "NULLABILITY_REQUIRED"
                                                                                   }
-                                                                                },
-                                                                                "namedTable": {
-                                                                                  "names": ["LINEITEM"]
-                                                                                }
+                                                                                }, {
+                                                                                  "i64": {
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "i64": {
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "i64": {
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "decimal": {
+                                                                                    "scale": 2,
+                                                                                    "precision": 15,
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "decimal": {
+                                                                                    "scale": 2,
+                                                                                    "precision": 15,
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "decimal": {
+                                                                                    "scale": 2,
+                                                                                    "precision": 15,
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "decimal": {
+                                                                                    "scale": 2,
+                                                                                    "precision": 15,
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "string": {
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "string": {
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "date": {
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "date": {
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "date": {
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "string": {
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "string": {
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }, {
+                                                                                  "string": {
+                                                                                    "nullability": "NULLABILITY_REQUIRED"
+                                                                                  }
+                                                                                }],
+                                                                                "nullability": "NULLABILITY_REQUIRED"
                                                                               }
                                                                             },
-                                                                            "condition": {
-                                                                              "scalarFunction": {
-                                                                                "functionReference": 1,
-                                                                                "outputType": {
-                                                                                  "bool": {
-                                                                                    "nullability": "NULLABILITY_REQUIRED"
-                                                                                  }
-                                                                                },
-                                                                                "arguments": [{
-                                                                                  "value": {
-                                                                                    "scalarFunction": {
-                                                                                      "functionReference": 4,
-                                                                                      "outputType": {
-                                                                                        "bool": {
-                                                                                          "nullability": "NULLABILITY_REQUIRED"
-                                                                                        }
-                                                                                      },
-                                                                                      "arguments": [{
-                                                                                        "value": {
-                                                                                          "selection": {
-                                                                                            "directReference": {
-                                                                                              "structField": {
-                                                                                                "field": 1
-                                                                                              }
-                                                                                            },
-                                                                                            "rootReference": {
-                                                                                            }
-                                                                                          }
-                                                                                        }
-                                                                                      }, {
-                                                                                        "value": {
-                                                                                          "selection": {
-                                                                                            "directReference": {
-                                                                                              "structField": {
-                                                                                              }
-                                                                                            },
-                                                                                            "outerReference": {
-                                                                                              "stepsOut": 1
-                                                                                            }
-                                                                                          }
-                                                                                        }
-                                                                                      }]
-                                                                                    }
-                                                                                  }
-                                                                                }, {
-                                                                                  "value": {
-                                                                                    "scalarFunction": {
-                                                                                      "functionReference": 4,
-                                                                                      "outputType": {
-                                                                                        "bool": {
-                                                                                          "nullability": "NULLABILITY_REQUIRED"
-                                                                                        }
-                                                                                      },
-                                                                                      "arguments": [{
-                                                                                        "value": {
-                                                                                          "selection": {
-                                                                                            "directReference": {
-                                                                                              "structField": {
-                                                                                                "field": 2
-                                                                                              }
-                                                                                            },
-                                                                                            "rootReference": {
-                                                                                            }
-                                                                                          }
-                                                                                        }
-                                                                                      }, {
-                                                                                        "value": {
-                                                                                          "selection": {
-                                                                                            "directReference": {
-                                                                                              "structField": {
-                                                                                                "field": 1
-                                                                                              }
-                                                                                            },
-                                                                                            "outerReference": {
-                                                                                              "stepsOut": 1
-                                                                                            }
-                                                                                          }
-                                                                                        }
-                                                                                      }]
-                                                                                    }
-                                                                                  }
-                                                                                }, {
-                                                                                  "value": {
-                                                                                    "scalarFunction": {
-                                                                                      "functionReference": 5,
-                                                                                      "outputType": {
-                                                                                        "bool": {
-                                                                                          "nullability": "NULLABILITY_REQUIRED"
-                                                                                        }
-                                                                                      },
-                                                                                      "arguments": [{
-                                                                                        "value": {
-                                                                                          "selection": {
-                                                                                            "directReference": {
-                                                                                              "structField": {
-                                                                                                "field": 10
-                                                                                              }
-                                                                                            },
-                                                                                            "rootReference": {
-                                                                                            }
-                                                                                          }
-                                                                                        }
-                                                                                      }, {
-                                                                                        "value": {
-                                                                                          "cast": {
-                                                                                            "type": {
-                                                                                              "date": {
-                                                                                                "nullability": "NULLABILITY_REQUIRED"
-                                                                                              }
-                                                                                            },
-                                                                                            "input": {
-                                                                                              "literal": {
-                                                                                                "fixedChar": "1994-01-01"
-                                                                                              }
-                                                                                            },
-                                                                                            "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
-                                                                                          }
-                                                                                        }
-                                                                                      }]
-                                                                                    }
-                                                                                  }
-                                                                                }, {
-                                                                                  "value": {
-                                                                                    "scalarFunction": {
-                                                                                      "functionReference": 6,
-                                                                                      "outputType": {
-                                                                                        "bool": {
-                                                                                          "nullability": "NULLABILITY_REQUIRED"
-                                                                                        }
-                                                                                      },
-                                                                                      "arguments": [{
-                                                                                        "value": {
-                                                                                          "selection": {
-                                                                                            "directReference": {
-                                                                                              "structField": {
-                                                                                                "field": 10
-                                                                                              }
-                                                                                            },
-                                                                                            "rootReference": {
-                                                                                            }
-                                                                                          }
-                                                                                        }
-                                                                                      }, {
-                                                                                        "value": {
-                                                                                          "cast": {
-                                                                                            "type": {
-                                                                                              "date": {
-                                                                                                "nullability": "NULLABILITY_REQUIRED"
-                                                                                              }
-                                                                                            },
-                                                                                            "input": {
-                                                                                              "literal": {
-                                                                                                "fixedChar": "1995-01-01"
-                                                                                              }
-                                                                                            },
-                                                                                            "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
-                                                                                          }
-                                                                                        }
-                                                                                      }]
-                                                                                    }
-                                                                                  }
-                                                                                }]
-                                                                              }
+                                                                            "namedTable": {
+                                                                              "names": ["LINEITEM"]
                                                                             }
                                                                           }
                                                                         },
-                                                                        "expressions": [{
-                                                                          "selection": {
-                                                                            "directReference": {
-                                                                              "structField": {
-                                                                                "field": 4
+                                                                        "condition": {
+                                                                          "scalarFunction": {
+                                                                            "functionReference": 1,
+                                                                            "outputType": {
+                                                                              "bool": {
+                                                                                "nullability": "NULLABILITY_REQUIRED"
                                                                               }
                                                                             },
-                                                                            "rootReference": {
-                                                                            }
+                                                                            "arguments": [{
+                                                                              "value": {
+                                                                                "scalarFunction": {
+                                                                                  "functionReference": 4,
+                                                                                  "outputType": {
+                                                                                    "bool": {
+                                                                                      "nullability": "NULLABILITY_REQUIRED"
+                                                                                    }
+                                                                                  },
+                                                                                  "arguments": [{
+                                                                                    "value": {
+                                                                                      "selection": {
+                                                                                        "directReference": {
+                                                                                          "structField": {
+                                                                                            "field": 1
+                                                                                          }
+                                                                                        },
+                                                                                        "rootReference": {
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }, {
+                                                                                    "value": {
+                                                                                      "selection": {
+                                                                                        "directReference": {
+                                                                                          "structField": {
+                                                                                          }
+                                                                                        },
+                                                                                        "outerReference": {
+                                                                                          "relReference": 1
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }]
+                                                                                }
+                                                                              }
+                                                                            }, {
+                                                                              "value": {
+                                                                                "scalarFunction": {
+                                                                                  "functionReference": 4,
+                                                                                  "outputType": {
+                                                                                    "bool": {
+                                                                                      "nullability": "NULLABILITY_REQUIRED"
+                                                                                    }
+                                                                                  },
+                                                                                  "arguments": [{
+                                                                                    "value": {
+                                                                                      "selection": {
+                                                                                        "directReference": {
+                                                                                          "structField": {
+                                                                                            "field": 2
+                                                                                          }
+                                                                                        },
+                                                                                        "rootReference": {
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }, {
+                                                                                    "value": {
+                                                                                      "selection": {
+                                                                                        "directReference": {
+                                                                                          "structField": {
+                                                                                            "field": 1
+                                                                                          }
+                                                                                        },
+                                                                                        "outerReference": {
+                                                                                          "relReference": 1
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }]
+                                                                                }
+                                                                              }
+                                                                            }, {
+                                                                              "value": {
+                                                                                "scalarFunction": {
+                                                                                  "functionReference": 5,
+                                                                                  "outputType": {
+                                                                                    "bool": {
+                                                                                      "nullability": "NULLABILITY_REQUIRED"
+                                                                                    }
+                                                                                  },
+                                                                                  "arguments": [{
+                                                                                    "value": {
+                                                                                      "selection": {
+                                                                                        "directReference": {
+                                                                                          "structField": {
+                                                                                            "field": 10
+                                                                                          }
+                                                                                        },
+                                                                                        "rootReference": {
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }, {
+                                                                                    "value": {
+                                                                                      "cast": {
+                                                                                        "type": {
+                                                                                          "date": {
+                                                                                            "nullability": "NULLABILITY_REQUIRED"
+                                                                                          }
+                                                                                        },
+                                                                                        "input": {
+                                                                                          "literal": {
+                                                                                            "fixedChar": "1994-01-01"
+                                                                                          }
+                                                                                        },
+                                                                                        "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
+                                                                                      }
+                                                                                    }
+                                                                                  }]
+                                                                                }
+                                                                              }
+                                                                            }, {
+                                                                              "value": {
+                                                                                "scalarFunction": {
+                                                                                  "functionReference": 6,
+                                                                                  "outputType": {
+                                                                                    "bool": {
+                                                                                      "nullability": "NULLABILITY_REQUIRED"
+                                                                                    }
+                                                                                  },
+                                                                                  "arguments": [{
+                                                                                    "value": {
+                                                                                      "selection": {
+                                                                                        "directReference": {
+                                                                                          "structField": {
+                                                                                            "field": 10
+                                                                                          }
+                                                                                        },
+                                                                                        "rootReference": {
+                                                                                        }
+                                                                                      }
+                                                                                    }
+                                                                                  }, {
+                                                                                    "value": {
+                                                                                      "cast": {
+                                                                                        "type": {
+                                                                                          "date": {
+                                                                                            "nullability": "NULLABILITY_REQUIRED"
+                                                                                          }
+                                                                                        },
+                                                                                        "input": {
+                                                                                          "literal": {
+                                                                                            "fixedChar": "1995-01-01"
+                                                                                          }
+                                                                                        },
+                                                                                        "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
+                                                                                      }
+                                                                                    }
+                                                                                  }]
+                                                                                }
+                                                                              }
+                                                                            }]
                                                                           }
-                                                                        }]
+                                                                        }
                                                                       }
                                                                     },
-                                                                    "groupings": [{
-                                                                    }],
-                                                                    "measures": [{
-                                                                      "measure": {
-                                                                        "functionReference": 7,
-                                                                        "phase": "AGGREGATION_PHASE_INITIAL_TO_RESULT",
-                                                                        "outputType": {
-                                                                          "decimal": {
-                                                                            "scale": 2,
-                                                                            "precision": 15,
-                                                                            "nullability": "NULLABILITY_NULLABLE"
+                                                                    "expressions": [{
+                                                                      "selection": {
+                                                                        "directReference": {
+                                                                          "structField": {
+                                                                            "field": 4
                                                                           }
                                                                         },
-                                                                        "invocation": "AGGREGATION_INVOCATION_ALL",
-                                                                        "arguments": [{
-                                                                          "value": {
-                                                                            "selection": {
-                                                                              "directReference": {
-                                                                                "structField": {
-                                                                                }
-                                                                              },
-                                                                              "rootReference": {
-                                                                              }
-                                                                            }
-                                                                          }
-                                                                        }]
+                                                                        "rootReference": {
+                                                                        }
                                                                       }
                                                                     }]
                                                                   }
                                                                 },
-                                                                "expressions": [{
-                                                                  "scalarFunction": {
-                                                                    "functionReference": 8,
+                                                                "groupings": [{
+                                                                }],
+                                                                "measures": [{
+                                                                  "measure": {
+                                                                    "functionReference": 7,
+                                                                    "phase": "AGGREGATION_PHASE_INITIAL_TO_RESULT",
                                                                     "outputType": {
                                                                       "decimal": {
-                                                                        "scale": 3,
-                                                                        "precision": 17,
+                                                                        "scale": 2,
+                                                                        "precision": 38,
                                                                         "nullability": "NULLABILITY_NULLABLE"
                                                                       }
                                                                     },
+                                                                    "invocation": "AGGREGATION_INVOCATION_ALL",
                                                                     "arguments": [{
-                                                                      "value": {
-                                                                        "literal": {
-                                                                          "decimal": {
-                                                                            "value": "BQAAAAAAAAAAAAAAAAAAAA==",
-                                                                            "precision": 2,
-                                                                            "scale": 1
-                                                                          }
-                                                                        }
-                                                                      }
-                                                                    }, {
                                                                       "value": {
                                                                         "selection": {
                                                                           "directReference": {
@@ -803,11 +747,48 @@
                                                                   }
                                                                 }]
                                                               }
-                                                            }
+                                                            },
+                                                            "expressions": [{
+                                                              "scalarFunction": {
+                                                                "functionReference": 8,
+                                                                "outputType": {
+                                                                  "decimal": {
+                                                                    "scale": 3,
+                                                                    "precision": 38,
+                                                                    "nullability": "NULLABILITY_NULLABLE"
+                                                                  }
+                                                                },
+                                                                "arguments": [{
+                                                                  "value": {
+                                                                    "literal": {
+                                                                      "decimal": {
+                                                                        "value": "BQAAAAAAAAAAAAAAAAAAAA==",
+                                                                        "precision": 2,
+                                                                        "scale": 1
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }, {
+                                                                  "value": {
+                                                                    "selection": {
+                                                                      "directReference": {
+                                                                        "structField": {
+                                                                        }
+                                                                      },
+                                                                      "rootReference": {
+                                                                      }
+                                                                    }
+                                                                  }
+                                                                }],
+                                                                "options": [{
+                                                                  "name": "overflow",
+                                                                  "preference": ["SILENT"]
+                                                                }]
+                                                              }
+                                                            }]
                                                           }
                                                         }
-                                                      },
-                                                      "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
+                                                      }
                                                     }
                                                   }
                                                 }]
@@ -945,5 +926,28 @@
       },
       "names": ["S_NAME", "S_ADDRESS"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 5,
+    "urn": "extension:io.substrait:functions_arithmetic_decimal"
+  }, {
+    "extensionUrnAnchor": 3,
+    "urn": "extension:io.substrait:functions_comparison"
+  }, {
+    "extensionUrnAnchor": 4,
+    "urn": "extension:io.substrait:functions_datetime"
+  }, {
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_boolean"
+  }, {
+    "extensionUrnAnchor": 2,
+    "urn": "extension:io.substrait:functions_string"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

@@ -82,11 +82,21 @@
               }]
             }
           },
-          "offset": "0",
-          "count": "1"
+          "countExpr": {
+            "literal": {
+              "i32": 1
+            }
+          }
         }
       },
       "names": ["O_ORDERKEY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

@@ -1,13 +1,9 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_arithmetic.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "divide:i64_i64"
+      "name": "divide:i64_i64",
+      "extensionUrnReference": 1
     }
   }],
   "relations": [{
@@ -109,16 +105,40 @@
                         "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
                       }
                     }
+                  }],
+                  "options": [{
+                    "name": "overflow",
+                    "preference": ["SILENT"]
+                  }, {
+                    "name": "on_domain_error",
+                    "preference": ["ERROR"]
+                  }, {
+                    "name": "on_division_by_zero",
+                    "preference": ["ERROR"]
                   }]
                 }
               }]
             }
           },
-          "offset": "0",
-          "count": "10"
+          "countExpr": {
+            "literal": {
+              "i32": 10
+            }
+          }
         }
       },
       "names": ["PS_PARTKEY", "DIVIDE_KEY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_arithmetic"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

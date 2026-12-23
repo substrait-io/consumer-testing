@@ -1,13 +1,9 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_datetime.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "lte:date_date"
+      "name": "lte:date_date",
+      "extensionUrnReference": 1
     }
   }],
   "relations": [{
@@ -172,11 +168,25 @@
               }]
             }
           },
-          "offset": "0",
-          "count": "10"
+          "countExpr": {
+            "literal": {
+              "i32": 10
+            }
+          }
         }
       },
       "names": ["L_COMMITDATE", "L_RECEIPTDATE", "EXPR$2"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_datetime"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

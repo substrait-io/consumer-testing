@@ -19,9 +19,11 @@
             }
           },
           "virtualTable": {
-            "values": [{
+            "expressions": [{
               "fields": [{
-                "i32": 10
+                "literal": {
+                  "i32": 10
+                }
               }]
             }]
           }
@@ -29,5 +31,12 @@
       },
       "names": ["EXPR$0"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

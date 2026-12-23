@@ -1,1 +1,1 @@
-<class 'Exception'>
+<class 'google.protobuf.json_format.ParseError'>

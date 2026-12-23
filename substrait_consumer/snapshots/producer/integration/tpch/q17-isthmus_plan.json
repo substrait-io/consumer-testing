@@ -1,55 +1,45 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_boolean.yaml"
-  }, {
-    "extensionUriAnchor": 3,
-    "uri": "/functions_arithmetic_decimal.yaml"
-  }, {
-    "extensionUriAnchor": 2,
-    "uri": "/functions_comparison.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "and:bool"
+      "name": "and:bool",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 2,
-      "name": "equal:any_any"
+      "name": "equal:any_any",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 3,
-      "name": "lt:any_any"
+      "name": "lt:any_any",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 4,
-      "name": "avg:dec"
+      "name": "avg:dec",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 5,
-      "name": "multiply:dec_dec"
+      "name": "multiply:dec_dec",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 6,
-      "name": "sum:dec"
+      "name": "sum:dec",
+      "extensionUrnReference": 3
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 7,
-      "name": "divide:dec_dec"
+      "name": "divide:dec_dec",
+      "extensionUrnReference": 3
     }
   }],
   "relations": [{
@@ -84,7 +74,8 @@
                         "cross": {
                           "common": {
                             "direct": {
-                            }
+                            },
+                            "relAnchor": 1
                           },
                           "left": {
                             "read": {
@@ -353,7 +344,7 @@
                                       "type": {
                                         "decimal": {
                                           "scale": 3,
-                                          "precision": 17,
+                                          "precision": 38,
                                           "nullability": "NULLABILITY_REQUIRED"
                                         }
                                       },
@@ -520,7 +511,7 @@
                                                                     }
                                                                   },
                                                                   "outerReference": {
-                                                                    "stepsOut": 1
+                                                                    "relReference": 1
                                                                   }
                                                                 }
                                                               }
@@ -551,7 +542,7 @@
                                                     "outputType": {
                                                       "decimal": {
                                                         "scale": 2,
-                                                        "precision": 15,
+                                                        "precision": 38,
                                                         "nullability": "NULLABILITY_NULLABLE"
                                                       }
                                                     },
@@ -578,7 +569,7 @@
                                                 "outputType": {
                                                   "decimal": {
                                                     "scale": 3,
-                                                    "precision": 17,
+                                                    "precision": 38,
                                                     "nullability": "NULLABILITY_NULLABLE"
                                                   }
                                                 },
@@ -603,6 +594,10 @@
                                                       }
                                                     }
                                                   }
+                                                }],
+                                                "options": [{
+                                                  "name": "overflow",
+                                                  "preference": ["SILENT"]
                                                 }]
                                               }
                                             }]
@@ -641,7 +636,7 @@
                   "outputType": {
                     "decimal": {
                       "scale": 2,
-                      "precision": 15,
+                      "precision": 38,
                       "nullability": "NULLABILITY_NULLABLE"
                     }
                   },
@@ -668,7 +663,7 @@
               "outputType": {
                 "decimal": {
                   "scale": 6,
-                  "precision": 20,
+                  "precision": 38,
                   "nullability": "NULLABILITY_NULLABLE"
                 }
               },
@@ -693,6 +688,10 @@
                     }
                   }
                 }
+              }],
+              "options": [{
+                "name": "overflow",
+                "preference": ["SILENT"]
               }]
             }
           }]
@@ -700,5 +699,22 @@
       },
       "names": ["AVG_YEARLY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 3,
+    "urn": "extension:io.substrait:functions_arithmetic_decimal"
+  }, {
+    "extensionUrnAnchor": 2,
+    "urn": "extension:io.substrait:functions_comparison"
+  }, {
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_boolean"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

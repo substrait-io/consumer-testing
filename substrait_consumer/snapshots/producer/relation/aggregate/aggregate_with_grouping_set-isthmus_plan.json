@@ -1,13 +1,9 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 1,
-    "uri": "/functions_arithmetic_decimal.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "sum:dec"
+      "name": "sum:dec",
+      "extensionUrnReference": 1
     }
   }],
   "relations": [{
@@ -28,7 +24,8 @@
               "input": {
                 "aggregate": {
                   "common": {
-                    "direct": {
+                    "emit": {
+                      "outputMapping": [0, 1, 2]
                     }
                   },
                   "input": {
@@ -161,28 +158,9 @@
                     }
                   },
                   "groupings": [{
-                    "groupingExpressions": [{
-                      "selection": {
-                        "directReference": {
-                          "structField": {
-                          }
-                        },
-                        "rootReference": {
-                        }
-                      }
-                    }]
+                    "expressionReferences": [0]
                   }, {
-                    "groupingExpressions": [{
-                      "selection": {
-                        "directReference": {
-                          "structField": {
-                            "field": 1
-                          }
-                        },
-                        "rootReference": {
-                        }
-                      }
-                    }]
+                    "expressionReferences": [1]
                   }],
                   "measures": [{
                     "measure": {
@@ -191,7 +169,7 @@
                       "outputType": {
                         "decimal": {
                           "scale": 2,
-                          "precision": 15,
+                          "precision": 38,
                           "nullability": "NULLABILITY_NULLABLE"
                         }
                       },
@@ -209,6 +187,26 @@
                           }
                         }
                       }]
+                    }
+                  }],
+                  "groupingExpressions": [{
+                    "selection": {
+                      "directReference": {
+                        "structField": {
+                        }
+                      },
+                      "rootReference": {
+                      }
+                    }
+                  }, {
+                    "selection": {
+                      "directReference": {
+                        "structField": {
+                          "field": 1
+                        }
+                      },
+                      "rootReference": {
+                      }
                     }
                   }]
                 }
@@ -263,5 +261,16 @@
       },
       "names": ["EXPR$0", "L_LINENUMBER", "L_ORDERKEY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_arithmetic_decimal"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

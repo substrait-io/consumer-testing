@@ -2,75 +2,43 @@
   "relations": [{
     "root": {
       "input": {
-        "project": {
+        "read": {
           "common": {
-            "emit": {
-              "outputMapping": [3, 4, 5]
+            "direct": {
             }
           },
-          "input": {
-            "read": {
-              "common": {
-                "direct": {
-                }
-              },
-              "baseSchema": {
-                "names": ["R_REGIONKEY", "R_NAME", "R_COMMENT"],
-                "struct": {
-                  "types": [{
-                    "i32": {
-                      "nullability": "NULLABILITY_REQUIRED"
-                    }
-                  }, {
-                    "string": {
-                      "nullability": "NULLABILITY_REQUIRED"
-                    }
-                  }, {
-                    "string": {
-                      "nullability": "NULLABILITY_REQUIRED"
-                    }
-                  }],
+          "baseSchema": {
+            "names": ["R_REGIONKEY", "R_NAME", "R_COMMENT"],
+            "struct": {
+              "types": [{
+                "i32": {
                   "nullability": "NULLABILITY_REQUIRED"
                 }
-              },
-              "namedTable": {
-                "names": ["REGION"]
-              }
+              }, {
+                "string": {
+                  "nullability": "NULLABILITY_REQUIRED"
+                }
+              }, {
+                "string": {
+                  "nullability": "NULLABILITY_REQUIRED"
+                }
+              }],
+              "nullability": "NULLABILITY_REQUIRED"
             }
           },
-          "expressions": [{
-            "selection": {
-              "directReference": {
-                "structField": {
-                }
-              },
-              "rootReference": {
-              }
-            }
-          }, {
-            "selection": {
-              "directReference": {
-                "structField": {
-                  "field": 1
-                }
-              },
-              "rootReference": {
-              }
-            }
-          }, {
-            "selection": {
-              "directReference": {
-                "structField": {
-                  "field": 2
-                }
-              },
-              "rootReference": {
-              }
-            }
-          }]
+          "namedTable": {
+            "names": ["REGION"]
+          }
         }
       },
       "names": ["R_REGIONKEY", "R_NAME", "R_COMMENT"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

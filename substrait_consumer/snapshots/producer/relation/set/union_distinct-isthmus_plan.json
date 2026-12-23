@@ -8,155 +8,136 @@
             }
           },
           "input": {
-            "project": {
+            "set": {
               "common": {
-                "emit": {
-                  "outputMapping": [1]
+                "direct": {
                 }
               },
-              "input": {
-                "set": {
+              "inputs": [{
+                "project": {
                   "common": {
-                    "direct": {
+                    "emit": {
+                      "outputMapping": [8]
                     }
                   },
-                  "inputs": [{
-                    "project": {
+                  "input": {
+                    "read": {
                       "common": {
-                        "emit": {
-                          "outputMapping": [8]
+                        "direct": {
                         }
                       },
-                      "input": {
-                        "read": {
-                          "common": {
-                            "direct": {
-                            }
-                          },
-                          "baseSchema": {
-                            "names": ["C_CUSTKEY", "C_NAME", "C_ADDRESS", "C_NATIONKEY", "C_PHONE", "C_ACCTBAL", "C_MKTSEGMENT", "C_COMMENT"],
-                            "struct": {
-                              "types": [{
-                                "i64": {
-                                  "nullability": "NULLABILITY_REQUIRED"
-                                }
-                              }, {
-                                "string": {
-                                  "nullability": "NULLABILITY_REQUIRED"
-                                }
-                              }, {
-                                "string": {
-                                  "nullability": "NULLABILITY_REQUIRED"
-                                }
-                              }, {
-                                "i32": {
-                                  "nullability": "NULLABILITY_REQUIRED"
-                                }
-                              }, {
-                                "string": {
-                                  "nullability": "NULLABILITY_REQUIRED"
-                                }
-                              }, {
-                                "decimal": {
-                                  "scale": 2,
-                                  "precision": 15,
-                                  "nullability": "NULLABILITY_REQUIRED"
-                                }
-                              }, {
-                                "string": {
-                                  "nullability": "NULLABILITY_REQUIRED"
-                                }
-                              }, {
-                                "string": {
-                                  "nullability": "NULLABILITY_REQUIRED"
-                                }
-                              }],
+                      "baseSchema": {
+                        "names": ["C_CUSTKEY", "C_NAME", "C_ADDRESS", "C_NATIONKEY", "C_PHONE", "C_ACCTBAL", "C_MKTSEGMENT", "C_COMMENT"],
+                        "struct": {
+                          "types": [{
+                            "i64": {
                               "nullability": "NULLABILITY_REQUIRED"
                             }
-                          },
-                          "namedTable": {
-                            "names": ["CUSTOMER"]
-                          }
-                        }
-                      },
-                      "expressions": [{
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                              "field": 3
-                            }
-                          },
-                          "rootReference": {
-                          }
-                        }
-                      }]
-                    }
-                  }, {
-                    "project": {
-                      "common": {
-                        "emit": {
-                          "outputMapping": [4]
-                        }
-                      },
-                      "input": {
-                        "read": {
-                          "common": {
-                            "direct": {
-                            }
-                          },
-                          "baseSchema": {
-                            "names": ["N_NATIONKEY", "N_NAME", "N_REGIONKEY", "N_COMMENT"],
-                            "struct": {
-                              "types": [{
-                                "i32": {
-                                  "nullability": "NULLABILITY_REQUIRED"
-                                }
-                              }, {
-                                "string": {
-                                  "nullability": "NULLABILITY_REQUIRED"
-                                }
-                              }, {
-                                "i32": {
-                                  "nullability": "NULLABILITY_REQUIRED"
-                                }
-                              }, {
-                                "string": {
-                                  "nullability": "NULLABILITY_REQUIRED"
-                                }
-                              }],
+                          }, {
+                            "string": {
                               "nullability": "NULLABILITY_REQUIRED"
                             }
-                          },
-                          "namedTable": {
-                            "names": ["NATION"]
-                          }
+                          }, {
+                            "string": {
+                              "nullability": "NULLABILITY_REQUIRED"
+                            }
+                          }, {
+                            "i32": {
+                              "nullability": "NULLABILITY_REQUIRED"
+                            }
+                          }, {
+                            "string": {
+                              "nullability": "NULLABILITY_REQUIRED"
+                            }
+                          }, {
+                            "decimal": {
+                              "scale": 2,
+                              "precision": 15,
+                              "nullability": "NULLABILITY_REQUIRED"
+                            }
+                          }, {
+                            "string": {
+                              "nullability": "NULLABILITY_REQUIRED"
+                            }
+                          }, {
+                            "string": {
+                              "nullability": "NULLABILITY_REQUIRED"
+                            }
+                          }],
+                          "nullability": "NULLABILITY_REQUIRED"
                         }
                       },
-                      "expressions": [{
-                        "selection": {
-                          "directReference": {
-                            "structField": {
-                            }
-                          },
-                          "rootReference": {
-                          }
-                        }
-                      }]
-                    }
-                  }],
-                  "op": "SET_OP_UNION_DISTINCT"
-                }
-              },
-              "expressions": [{
-                "selection": {
-                  "directReference": {
-                    "structField": {
+                      "namedTable": {
+                        "names": ["CUSTOMER"]
+                      }
                     }
                   },
-                  "rootReference": {
-                  }
+                  "expressions": [{
+                    "selection": {
+                      "directReference": {
+                        "structField": {
+                          "field": 3
+                        }
+                      },
+                      "rootReference": {
+                      }
+                    }
+                  }]
                 }
-              }]
+              }, {
+                "project": {
+                  "common": {
+                    "emit": {
+                      "outputMapping": [4]
+                    }
+                  },
+                  "input": {
+                    "read": {
+                      "common": {
+                        "direct": {
+                        }
+                      },
+                      "baseSchema": {
+                        "names": ["N_NATIONKEY", "N_NAME", "N_REGIONKEY", "N_COMMENT"],
+                        "struct": {
+                          "types": [{
+                            "i32": {
+                              "nullability": "NULLABILITY_REQUIRED"
+                            }
+                          }, {
+                            "string": {
+                              "nullability": "NULLABILITY_REQUIRED"
+                            }
+                          }, {
+                            "i32": {
+                              "nullability": "NULLABILITY_REQUIRED"
+                            }
+                          }, {
+                            "string": {
+                              "nullability": "NULLABILITY_REQUIRED"
+                            }
+                          }],
+                          "nullability": "NULLABILITY_REQUIRED"
+                        }
+                      },
+                      "namedTable": {
+                        "names": ["NATION"]
+                      }
+                    }
+                  },
+                  "expressions": [{
+                    "selection": {
+                      "directReference": {
+                        "structField": {
+                        }
+                      },
+                      "rootReference": {
+                      }
+                    }
+                  }]
+                }
+              }],
+              "op": "SET_OP_UNION_DISTINCT"
             }
           },
           "sorts": [{
@@ -176,5 +157,12 @@
       },
       "names": ["C_NATIONKEY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

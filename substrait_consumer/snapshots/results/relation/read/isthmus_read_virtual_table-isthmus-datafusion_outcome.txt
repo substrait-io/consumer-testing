@@ -1,1 +1,1 @@
-{'schema': False, 'data': True}
+<class 'google.protobuf.json_format.ParseError'>

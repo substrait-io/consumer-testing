@@ -1,61 +1,51 @@
 {
-  "extensionUris": [{
-    "extensionUriAnchor": 3,
-    "uri": "/functions_aggregate_generic.yaml"
-  }, {
-    "extensionUriAnchor": 2,
-    "uri": "/functions_arithmetic_decimal.yaml"
-  }, {
-    "extensionUriAnchor": 1,
-    "uri": "/functions_datetime.yaml"
-  }],
   "extensions": [{
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 1,
-      "name": "lte:date_date"
+      "name": "lte:date_date",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 1,
       "functionAnchor": 2,
-      "name": "subtract:date_iday"
+      "name": "subtract:date_iday",
+      "extensionUrnReference": 1
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 3,
-      "name": "multiply:dec_dec"
+      "name": "multiply:dec_dec",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 4,
-      "name": "subtract:dec_dec"
+      "name": "subtract:dec_dec",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 5,
-      "name": "add:dec_dec"
+      "name": "add:dec_dec",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 6,
-      "name": "sum:dec"
+      "name": "sum:dec",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 2,
       "functionAnchor": 7,
-      "name": "avg:dec"
+      "name": "avg:dec",
+      "extensionUrnReference": 2
     }
   }, {
     "extensionFunction": {
-      "extensionUriReference": 3,
       "functionAnchor": 8,
-      "name": "count:"
+      "name": "count:",
+      "extensionUrnReference": 3
     }
   }],
   "relations": [{
@@ -197,29 +187,40 @@
                             }
                           }, {
                             "value": {
-                              "scalarFunction": {
-                                "functionReference": 2,
-                                "outputType": {
+                              "cast": {
+                                "type": {
                                   "date": {
                                     "nullability": "NULLABILITY_REQUIRED"
                                   }
                                 },
-                                "arguments": [{
-                                  "value": {
-                                    "literal": {
-                                      "date": 10561
-                                    }
-                                  }
-                                }, {
-                                  "value": {
-                                    "literal": {
-                                      "intervalDayToSecond": {
-                                        "days": 120,
-                                        "precision": 6
+                                "input": {
+                                  "scalarFunction": {
+                                    "functionReference": 2,
+                                    "outputType": {
+                                      "precisionTimestamp": {
+                                        "precision": 6,
+                                        "nullability": "NULLABILITY_REQUIRED"
                                       }
-                                    }
+                                    },
+                                    "arguments": [{
+                                      "value": {
+                                        "literal": {
+                                          "date": 10561
+                                        }
+                                      }
+                                    }, {
+                                      "value": {
+                                        "literal": {
+                                          "intervalDayToSecond": {
+                                            "days": 120,
+                                            "precision": 6
+                                          }
+                                        }
+                                      }
+                                    }]
                                   }
-                                }]
+                                },
+                                "failureBehavior": "FAILURE_BEHAVIOR_THROW_EXCEPTION"
                               }
                             }
                           }]
@@ -273,7 +274,7 @@
                       "outputType": {
                         "decimal": {
                           "scale": 4,
-                          "precision": 31,
+                          "precision": 32,
                           "nullability": "NULLABILITY_REQUIRED"
                         }
                       },
@@ -305,8 +306,7 @@
                                 "cast": {
                                   "type": {
                                     "decimal": {
-                                      "scale": 2,
-                                      "precision": 15,
+                                      "precision": 10,
                                       "nullability": "NULLABILITY_REQUIRED"
                                     }
                                   },
@@ -330,9 +330,17 @@
                                   }
                                 }
                               }
+                            }],
+                            "options": [{
+                              "name": "overflow",
+                              "preference": ["SILENT"]
                             }]
                           }
                         }
+                      }],
+                      "options": [{
+                        "name": "overflow",
+                        "preference": ["SILENT"]
                       }]
                     }
                   }, {
@@ -352,7 +360,7 @@
                             "outputType": {
                               "decimal": {
                                 "scale": 4,
-                                "precision": 31,
+                                "precision": 32,
                                 "nullability": "NULLABILITY_REQUIRED"
                               }
                             },
@@ -384,8 +392,7 @@
                                       "cast": {
                                         "type": {
                                           "decimal": {
-                                            "scale": 2,
-                                            "precision": 15,
+                                            "precision": 10,
                                             "nullability": "NULLABILITY_REQUIRED"
                                           }
                                         },
@@ -409,9 +416,17 @@
                                         }
                                       }
                                     }
+                                  }],
+                                  "options": [{
+                                    "name": "overflow",
+                                    "preference": ["SILENT"]
                                   }]
                                 }
                               }
+                            }],
+                            "options": [{
+                              "name": "overflow",
+                              "preference": ["SILENT"]
                             }]
                           }
                         }
@@ -431,8 +446,7 @@
                                 "cast": {
                                   "type": {
                                     "decimal": {
-                                      "scale": 2,
-                                      "precision": 15,
+                                      "precision": 10,
                                       "nullability": "NULLABILITY_REQUIRED"
                                     }
                                   },
@@ -456,9 +470,17 @@
                                   }
                                 }
                               }
+                            }],
+                            "options": [{
+                              "name": "overflow",
+                              "preference": ["SILENT"]
                             }]
                           }
                         }
+                      }],
+                      "options": [{
+                        "name": "overflow",
+                        "preference": ["SILENT"]
                       }]
                     }
                   }, {
@@ -475,26 +497,7 @@
                 }
               },
               "groupings": [{
-                "groupingExpressions": [{
-                  "selection": {
-                    "directReference": {
-                      "structField": {
-                      }
-                    },
-                    "rootReference": {
-                    }
-                  }
-                }, {
-                  "selection": {
-                    "directReference": {
-                      "structField": {
-                        "field": 1
-                      }
-                    },
-                    "rootReference": {
-                    }
-                  }
-                }]
+                "expressionReferences": [0, 1]
               }],
               "measures": [{
                 "measure": {
@@ -503,7 +506,7 @@
                   "outputType": {
                     "decimal": {
                       "scale": 2,
-                      "precision": 15,
+                      "precision": 38,
                       "nullability": "NULLABILITY_NULLABLE"
                     }
                   },
@@ -529,7 +532,7 @@
                   "outputType": {
                     "decimal": {
                       "scale": 2,
-                      "precision": 15,
+                      "precision": 38,
                       "nullability": "NULLABILITY_NULLABLE"
                     }
                   },
@@ -555,7 +558,7 @@
                   "outputType": {
                     "decimal": {
                       "scale": 4,
-                      "precision": 31,
+                      "precision": 38,
                       "nullability": "NULLABILITY_NULLABLE"
                     }
                   },
@@ -607,7 +610,7 @@
                   "outputType": {
                     "decimal": {
                       "scale": 2,
-                      "precision": 15,
+                      "precision": 38,
                       "nullability": "NULLABILITY_NULLABLE"
                     }
                   },
@@ -633,7 +636,7 @@
                   "outputType": {
                     "decimal": {
                       "scale": 2,
-                      "precision": 15,
+                      "precision": 38,
                       "nullability": "NULLABILITY_NULLABLE"
                     }
                   },
@@ -659,7 +662,7 @@
                   "outputType": {
                     "decimal": {
                       "scale": 2,
-                      "precision": 15,
+                      "precision": 38,
                       "nullability": "NULLABILITY_NULLABLE"
                     }
                   },
@@ -688,6 +691,26 @@
                     }
                   },
                   "invocation": "AGGREGATION_INVOCATION_ALL"
+                }
+              }],
+              "groupingExpressions": [{
+                "selection": {
+                  "directReference": {
+                    "structField": {
+                    }
+                  },
+                  "rootReference": {
+                  }
+                }
+              }, {
+                "selection": {
+                  "directReference": {
+                    "structField": {
+                      "field": 1
+                    }
+                  },
+                  "rootReference": {
+                  }
                 }
               }]
             }
@@ -722,5 +745,22 @@
       },
       "names": ["L_RETURNFLAG", "L_LINESTATUS", "SUM_QTY", "SUM_BASE_PRICE", "SUM_DISC_PRICE", "SUM_CHARGE", "AVG_QTY", "AVG_PRICE", "AVG_DISC", "COUNT_ORDER"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "extensionUrns": [{
+    "extensionUrnAnchor": 2,
+    "urn": "extension:io.substrait:functions_arithmetic_decimal"
+  }, {
+    "extensionUrnAnchor": 1,
+    "urn": "extension:io.substrait:functions_datetime"
+  }, {
+    "extensionUrnAnchor": 3,
+    "urn": "extension:io.substrait:functions_aggregate_generic"
+  }],
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }

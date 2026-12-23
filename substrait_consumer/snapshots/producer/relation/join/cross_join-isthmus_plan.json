@@ -158,5 +158,12 @@
       },
       "names": ["C_CUSTKEY", "C_NAME", "O_ORDERKEY"]
     }
-  }]
+  }],
+  "version": {
+    "minorNumber": 110,
+    "producer": "isthmus"
+  },
+  "executionBehavior": {
+    "variableEvalMode": "VARIABLE_EVALUATION_MODE_PER_PLAN"
+  }
 }
